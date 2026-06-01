@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Get Started</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #f3f4f6;
+            --input-border: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .logo-container svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo-container span {
+            font-family: 'Lora', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 1px var(--accent-blue);
+        }
+
+        .btn {
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #374151;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-google {
+            width: 100%;
+            background: #ffffff;
+            color: var(--text-primary);
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-google:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 0.7rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--input-border);
+        }
+
+        .divider-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* View toggling */
+        #loginView { display: block; }
+        #onboardingView { display: none; }
+
+        .auth-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .prefilled-note {
+            font-size: 0.8rem;
+            color: #22c55e;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .prefilled-note.show {
+            display: block;
+        }
+
+        .pw-requirements {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0 0;
+            font-size: 0.8rem;
+        }
+
+        .pw-requirements li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 0;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .pw-requirements li.met {
+            color: #22c55e;
+        }
+
+        .pw-requirements li .icon {
+            width: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Custom modal for center-screen popups */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            margin: 0 0 16px 0;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .modal-content p {
+            margin: 0 0 24px 0;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background: #374151;
+        }
+
+        .modal-btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--input-border);
+        }
+
+        .modal-btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* Password toggle */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-primary);
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <script src="api.js"></script>
+    <script>
+        // ─── Custom Modal Functions ──────────────────────────────────
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('show');
+        }
+
+        function redirectToSignIn() {
+            window.location.href = 'signin';
+        }
+
+        // BLOCKING REDIRECT: Runs before body renders.
+        // If user is returning from OAuth but already onboarded, redirect immediately.
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const hash = new URLSearchParams(window.location.hash.substring(1));
+
+            // Allow if there's either a user_id or token in query or hash
+            const userId = params.get('user_id') || hash.get('user_id');
+            const token = params.get('token') || hash.get('token');
+            const hasAuth = !!userId || !!token;
+
+            // If navigating to signup.html directly (no OAuth params), clear returnUrl
+            // This prevents leftover returnUrl from previous calendar connection from redirecting
+            if (!hasAuth) {
+                localStorage.removeItem('celesti_returnUrl');
+                return; // Let the signup page load normally
+            }
+
+            const returnUrl = localStorage.getItem('celesti_returnUrl');
+            const setupCompleted = localStorage.getItem('celesti_setupCompleted');
+
+            // If returning from Google OAuth, we HAVE auth in the URL.
+            // Bounce them into the app immediately; the app-level logic will fetch their profile.
+            const fromInsideApp = returnUrl && !returnUrl.includes('signup.html');
+
+            if (fromInsideApp || hasAuth) {
+                // Save the user_id from URL if OAuth succeeded
+                if (hasAuth && userId) {
+                    localStorage.setItem('celesti_userId', userId);
+                    // Also mark connected if returning from Google
+                    localStorage.setItem('calendar_connected', 'true');
+                    localStorage.setItem('celesti_calendarConnected', 'true');
+                }
+
+                const dest = fromInsideApp ? returnUrl : 'daily_checkin.html';
+                localStorage.removeItem('celesti_returnUrl');
+                window.location.replace(dest);
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="12 4 4 20 20 20" />
+                    <line x1="12" y1="20" x2="18" y2="10" />
+                    <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+                </svg>
+                <span>celesti</span>
+            </div>
+            <div class="subtitle" id="pageSubtitle">Your intelligent daily companion</div>
+        </div>
+
+        <!-- Error message -->
+        <div id="errorMessage" style="display: none; background: #fee; border: 1px solid #fcc; color: #c33; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem;"></div>
+
+        <!-- ═══ LOGIN VIEW ═══ -->
+        <div id="loginView">
+            <button class="btn-google" onclick="localStorage.setItem('celesti_authIntent', 'signup'); CelestiAPI.loginViaGoogle()">
+                Continue with Google Account
+            </button>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">OR</span>
+                <div class="divider-line"></div>
+            </div>
+
+            <form onsubmit="handleManualSignup(event)">
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input id="loginEmail" type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input id="loginPassword" type="password" placeholder="••••••••" required oninput="validatePassword()" style="padding-right: 45px;">
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" title="Show password">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-off-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <ul class="pw-requirements" id="pwRequirements">
+                        <li id="pwLen"><span class="icon">✕</span> At least 8 characters</li>
+                        <li id="pwUpper"><span class="icon">✕</span> One uppercase letter</li>
+                        <li id="pwLower"><span class="icon">✕</span> One lowercase letter</li>
+                        <li id="pwNum"><span class="icon">✕</span> One number</li>
+                        <li id="pwSym"><span class="icon">✕</span> One symbol (!@#$...)</li>
+                    </ul>
+                </div>
+                <button type="submit" class="btn" id="createAccountBtn" disabled>Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="signin">Sign in</a>
+            </div>
+        </div>
+
+        <!-- ═══ ONBOARDING VIEW ═══ -->
+        <div id="onboardingView">
+            <form onsubmit="handleOnboarding(event)">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input id="signupName" type="text" placeholder="e.g. Alex" required>
+                    <div class="prefilled-note" id="nameNote">✓ Auto-filled from your Google account</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input id="signupAge" type="number" placeholder="28" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Profession</label>
+                    <input id="signupProfession" type="text" placeholder="e.g. Founder, Developer" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Short-Term Goal</label>
+                    <input id="signupGoal" type="text" placeholder="e.g. Launching V1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Timezone</label>
+                    <div class="select-wrapper">
+                        <select id="signupTimezone" required>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Daily Insight Time</label>
+                    <div class="select-wrapper">
+                        <select id="signupInsightTime" required>
+                            <option value="" disabled selected>Select time</option>
+                            <option value="morning">Morning (7:00 AM)</option>
+                            <option value="evening">Evening (6:00 PM)</option>
+                            <option value="night">Night (9:00 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">Continue to Workspace</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Email Already Registered</h3>
+            <p id="modalMessage">This email is already registered. Would you like to go to the sign in page?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="redirectToSignIn()">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── Error message handling ──────────────────────────────────
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get('error');
+            const errorDiv = document.getElementById('errorMessage');
+
+            if (error === 'not_found') {
+                errorDiv.textContent = 'No account found with this email. Please sign up below instead.';
+                errorDiv.style.display = 'block';
+                // Clear error from URL
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        })();
+
+        // ─── Timezone dropdown setup ─────────────────────────────────
+        (function() {
+            const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+            const tzSelect = document.getElementById('signupTimezone');
+
+            const timezones = [
+                'America/New_York',
+                'America/Chicago',
+                'America/Denver',
+                'America/Los_Angeles',
+                'America/Phoenix',
+                'America/Anchorage',
+                'Pacific/Honolulu',
+                'Europe/London',
+                'Europe/Berlin',
+                'Asia/Kolkata',
+                'Asia/Tokyo',
+                'Australia/Sydney',
+                'UTC',
+            ];
+
+            if (!timezones.includes(detectedTz)) {
+                timezones.unshift(detectedTz);
+            }
+
+            timezones.forEach(tz => {
+                const opt = document.createElement('option');
+                opt.value = tz;
+                opt.textContent = tz.replace(/_/g, ' ');
+                if (tz === detectedTz) opt.selected = true;
+                tzSelect.appendChild(opt);
+            });
+        })();
+
+        // ─── Page load: check for OAuth callback ─────────────────────
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const hash = new URLSearchParams(window.location.hash.substring(1));
+            const userIdUrl = params.get('user_id') || hash.get('user_id');
+            const tokenUrl = params.get('token') || hash.get('token');
+            const hasAuthInUrl = !!userIdUrl || !!tokenUrl;
+            
+            const returnUrl = localStorage.getItem('celesti_returnUrl');
+            const setupCompleted = localStorage.getItem('celesti_setupCompleted');
+            const fromInsideApp = returnUrl && !returnUrl.includes('signup.html');
+
+            // FAST REDIRECT: If user is coming back from OAuth but already onboarded,
+            // OR if they failed OAuth but initiated it from inside the app, return them.
+            if (fromInsideApp || (hasAuthInUrl && setupCompleted === 'true')) {
+                if (hasAuthInUrl) {
+                    // Process the auth callback (save user_id)
+                    CelestiAPI.handleAuthCallback();
+                    localStorage.setItem('calendar_connected', 'true');
+                    localStorage.setItem('celesti_calendarConnected', 'true');
+                }
+
+                // Redirect back to where they came from
+                const dest = fromInsideApp ? returnUrl : 'daily_checkin.html';
+                localStorage.removeItem('celesti_returnUrl');
+                window.location.replace(dest);
+                return;
+            }
+
+            const authResult = CelestiAPI.handleAuthCallback();
+
+            if (authResult.hasAuth) {
+                // Just returned from Google OAuth!
+                console.log('[Signup] OAuth callback: user_id =', authResult.userId);
+
+                // Calendar is connected since Google gave us calendar permissions
+                localStorage.setItem('calendar_connected', 'true');
+                localStorage.setItem('celesti_calendarConnected', 'true');
+
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                const returnUrl = localStorage.getItem('celesti_returnUrl');
+                const setupCompleted = localStorage.getItem('celesti_setupCompleted');
+
+                if (setupCompleted === 'true' || (returnUrl && returnUrl.includes('daily_checkin'))) {
+                    // User was connecting Google Calendar from daily_checkin — go back there
+                    console.log('[Signup] Already onboarded, redirecting to daily_checkin...');
+                    const dest = returnUrl || 'daily_checkin.html';
+                    localStorage.removeItem('celesti_returnUrl');
+                    window.location.href = dest;
+                    return;
+                }
+
+                // First-time signup — fetch Google profile to auto-fill name
+                const userResult = await CelestiAPI.getCurrentUser();
+                if (userResult.ok && userResult.data) {
+                    const googleName = userResult.data.name || userResult.data.display_name || '';
+                    if (googleName) {
+                        const firstName = googleName.split(' ')[0];
+                        document.getElementById('signupName').value = firstName;
+                        document.getElementById('nameNote').classList.add('show');
+                    }
+                }
+
+                // Show onboarding form
+                showOnboarding();
+            } else if (CelestiAPI.isAuthenticated() && hasAuthInUrl) {
+                // CRITICAL FIX: Only redirect if RETURNING FROM OAUTH (hasAuthInUrl)
+                // Don't redirect just because user is authenticated - they might want to create a new account
+                // Already authenticated – check if onboarding is complete
+                let profession = localStorage.getItem('celesti_profession');
+                let goal = localStorage.getItem('celesti_goal');
+
+                if (!profession || !goal) {
+                    console.log('[Signup] Authenticated but profile info missing. Fetching...');
+                    try {
+                        const profileResult = await CelestiAPI.getCurrentUser();
+                        if (profileResult.ok && profileResult.data) {
+                            profession = localStorage.getItem('celesti_profession');
+                            goal = localStorage.getItem('celesti_goal');
+                        }
+                    } catch (err) {
+                        console.warn('[Signup] Profile fetch failed:', err);
+                    }
+                }
+
+                if (profession || goal || localStorage.getItem('celesti_setupCompleted') === 'true') {
+                    console.log('[Signup] Already onboarded, directing to dashboard.');
+                    window.location.href = 'daily_checkin';
+                    return;
+                }
+
+                console.log('[Signup] Onboarding incomplete. Showing form.');
+                showOnboarding();
+            } else {
+                // Not authenticated OR manually navigated to signup — show signup form
+                showLogin();
+            }
+        });
+
+        function showLogin() {
+            document.getElementById('loginView').style.display = 'block';
+            document.getElementById('onboardingView').style.display = 'none';
+            document.getElementById('pageSubtitle').textContent = 'Your intelligent daily companion';
+        }
+
+        function showOnboarding() {
+            document.getElementById('loginView').style.display = 'none';
+            document.getElementById('onboardingView').style.display = 'block';
+            document.getElementById('pageSubtitle').textContent = 'Personalize your workspace';
+        }
+
+        // ─── Password toggle ─────────────────────────────────────────────
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = button.querySelector('.eye-icon');
+            const eyeOffIcon = button.querySelector('.eye-off-icon');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.style.display = 'none';
+                eyeOffIcon.style.display = 'block';
+                button.title = 'Hide password';
+            } else {
+                input.type = 'password';
+                eyeIcon.style.display = 'block';
+                eyeOffIcon.style.display = 'none';
+                button.title = 'Show password';
+            }
+        }
+
+        // ─── Password validation ────────────────────────────────────────
+        function validatePassword() {
+            const pw = document.getElementById('loginPassword').value;
+            const rules = [
+                { id: 'pwLen',   test: pw.length >= 8 },
+                { id: 'pwUpper', test: /[A-Z]/.test(pw) },
+                { id: 'pwLower', test: /[a-z]/.test(pw) },
+                { id: 'pwNum',   test: /[0-9]/.test(pw) },
+                { id: 'pwSym',   test: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(pw) },
+            ];
+
+            let allMet = true;
+            rules.forEach(rule => {
+                const el = document.getElementById(rule.id);
+                if (rule.test) {
+                    el.classList.add('met');
+                    el.querySelector('.icon').textContent = '\u2713';
+                } else {
+                    el.classList.remove('met');
+                    el.querySelector('.icon').textContent = '\u2715';
+                    allMet = false;
+                }
+            });
+
+            document.getElementById('createAccountBtn').disabled = !allMet;
+        }
+
+        // ─── Manual email/password signup ────────────────────────────
+        async function handleManualSignup(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('createAccountBtn');
+            const errorDiv = document.getElementById('errorMessage');
+
+            console.log('[Signup] handleManualSignup called with email:', email);
+
+            // Extract name from email for convenience
+            const name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+            // Disable button and show loading state
+            btn.disabled = true;
+            btn.textContent = 'Creating Account...';
+            errorDiv.style.display = 'none';
+
+            try {
+                console.log('[Signup] Calling CelestiAPI.manualSignup...');
+                // Call backend API to create account
+                const result = await CelestiAPI.manualSignup({ email, password, name });
+                console.log('[Signup] API result:', result);
+
+                if (result.ok) {
+                    console.log('[Signup] Account created successfully');
+                    // Account created successfully
+                    const userId = result.data?.user_id || email;
+                    localStorage.setItem('celesti_userId', userId);
+                    localStorage.setItem('celesti_userName', name);
+                    localStorage.setItem('celesti_userEmail', email);
+
+                    // Redirect to onboarding page to collect profile info
+                    window.location.href = 'onboarding';
+                } else {
+                    console.log('[Signup] Account creation failed:', result.error);
+                    // Show error message
+                    btn.disabled = false;
+                    btn.textContent = 'Create Account';
+
+                    // Extract error message - could be string or object
+                    let errorMsg = '';
+                    if (typeof result.error === 'string') {
+                        errorMsg = result.error;
+                    } else if (result.error && typeof result.error === 'object') {
+                        errorMsg = result.error.message || result.error.detail || result.error.error || JSON.stringify(result.error);
+                    }
+                    console.log('[Signup] Error message:', errorMsg);
+
+                    // Handle specific error types
+                    const errorLower = errorMsg.toLowerCase();
+
+                    if (errorLower.includes('already exists') ||
+                        errorLower.includes('duplicate') ||
+                        errorLower.includes('already registered') ||
+                        errorLower.includes('already in use') ||
+                        errorLower.includes('email exists')) {
+                        // Duplicate email error
+                        console.log('[Signup] Detected duplicate email error');
+                        errorDiv.textContent = 'An account with this email already exists. Please sign in instead.';
+                        errorDiv.style.display = 'block';
+
+                        // Show custom modal in center of screen (NO browser popups)
+                        setTimeout(() => {
+                            showModal('Email Already Registered', 'This email is already registered. Would you like to go to the sign in page?');
+                        }, 800);
+                    } else if (errorLower.includes('network error') || errorLower.includes('failed to fetch')) {
+                        // Network/CORS error
+                        console.log('[Signup] Network error detected');
+                        errorDiv.textContent = 'Unable to connect to server. Please check your internet connection and try again.';
+                        errorDiv.style.display = 'block';
+                    } else {
+                        // Generic error
+                        console.log('[Signup] Generic error');
+                        errorDiv.textContent = errorMsg || 'Failed to create account. Please try again.';
+                        errorDiv.style.display = 'block';
+                    }
+                }
+            } catch (err) {
+                console.error('[Signup] Exception during signup:', err);
+                btn.disabled = false;
+                btn.textContent = 'Create Account';
+
+                // Check if it's a CORS or network error
+                if (err.message && err.message.includes('fetch')) {
+                    errorDiv.textContent = 'Unable to connect to server. Please check your internet connection or try again later.';
+                } else {
+                    errorDiv.textContent = 'An error occurred. Please try again.';
+                }
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // ─── Onboarding form submission ──────────────────────────────
+        async function handleOnboarding(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('signupName').value.trim();
+            const age = document.getElementById('signupAge').value;
+            const profession = document.getElementById('signupProfession').value.trim();
+            const goal = document.getElementById('signupGoal').value.trim();
+            const timezone = document.getElementById('signupTimezone').value;
+            const insightTime = document.getElementById('signupInsightTime').value;
+
+            // Save to localStorage
+            localStorage.setItem('celesti_userName', name);
+            localStorage.setItem('celesti_age', age);
+            localStorage.setItem('celesti_profession', profession);
+            localStorage.setItem('celesti_goal', goal);
+            localStorage.setItem('celesti_timezone', timezone);
+            localStorage.setItem('celesti_insightTime', insightTime);
+            localStorage.setItem('celesti_setupCompleted', 'true'); // Explicit marker
+
+            // Send to backend if authenticated via Google
+            if (CelestiAPI.isAuthenticated()) {
+                const btn = document.getElementById('submitBtn');
+                btn.textContent = 'Saving...';
+                btn.disabled = true;
+
+                const result = await CelestiAPI.updateProfile({
+                    name: name,
+                    age: parseInt(age),
+                    profession: profession,
+                    short_term_goal: goal,
+                    timezone: timezone,
+                    insight_time: insightTime,
+                });
+
+                if (result.ok) {
+                    console.log('[Signup] Profile saved to backend.');
+                } else {
+                    console.warn('[Signup] Backend save failed:', result.error);
+                }
+            }
+
+            window.location.href = 'daily_checkin';
+        }
+    </script>
+
+</body>
+
+</html>

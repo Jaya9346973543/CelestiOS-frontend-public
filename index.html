@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CelestiOS - AI-powered day planning</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background decoration */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.015) 100%),
+                radial-gradient(circle at 20% 20%, rgba(17, 24, 39, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(17, 24, 39, 0.02) 0%, transparent 40%);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(17, 24, 39, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+        }
+
+        /* Calendar/Time Grid */
+        .calendar-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(17, 24, 39, 0.03) 39px, rgba(17, 24, 39, 0.03) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 99px, rgba(17, 24, 39, 0.03) 99px, rgba(17, 24, 39, 0.03) 100px);
+            opacity: 0.5;
+        }
+
+        /* Neural Network Nodes - REMOVED */
+
+        /* Neural Connections - REMOVED */
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            25% {
+                transform: translate(40px, -40px) scale(1.1) rotate(5deg);
+            }
+            50% {
+                transform: translate(-30px, 30px) scale(0.9) rotate(-5deg);
+            }
+            75% {
+                transform: translate(20px, -20px) scale(1.05) rotate(3deg);
+            }
+        }
+
+        /* Circuit Board Elements */
+        .circuit-board {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .circuit-path {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        /* Horizontal circuit paths */
+        .circuit-path-h1 {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(17, 24, 39, 0.3), transparent);
+            top: 15%;
+            left: 10%;
+        }
+
+        .circuit-path-h2 {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(17, 24, 39, 0.3), transparent);
+            top: 60%;
+            right: 15%;
+        }
+
+        /* Vertical circuit paths */
+        .circuit-path-v1 {
+            width: 2px;
+            height: 180px;
+            background: linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.3), transparent);
+            top: 20%;
+            left: 20%;
+        }
+
+        .circuit-path-v2 {
+            width: 2px;
+            height: 150px;
+            background: linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.3), transparent);
+            bottom: 20%;
+            right: 25%;
+        }
+
+        /* Circuit nodes - REMOVED */
+
+        /* Brain/AI Core visualization */
+        .ai-core {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.03;
+        }
+
+        .ai-core-ring {
+            position: absolute;
+            border: 1px solid rgba(17, 24, 39, 0.4);
+            border-radius: 50%;
+            animation: ai-pulse 8s ease-in-out infinite;
+        }
+
+        .ring-1 {
+            width: 100%;
+            height: 100%;
+            animation-delay: 0s;
+        }
+
+        .ring-2 {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .ring-3 {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes ai-pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.6;
+            }
+        }
+
+        /* Binary Code Pattern */
+        .binary-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            font-size: 8px;
+            color: rgba(17, 24, 39, 0.03);
+            white-space: pre;
+            line-height: 1.5;
+            overflow: hidden;
+            opacity: 0.5;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg) translateX(30px) rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg) translateX(30px) rotate(-360deg);
+            }
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            50% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+        }
+
+        /* Data Flow Particles - REMOVED */
+
+        /* Energy Wave (Life OS) */
+        .energy-wave {
+            position: absolute;
+            width: 100%;
+            height: 120px;
+            top: 40%;
+            left: 0;
+            opacity: 0.04;
+        }
+
+        .wave-path {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(17, 24, 39, 0.4) 25%,
+                rgba(17, 24, 39, 0.4) 75%,
+                transparent 100%);
+            animation: wave-flow 8s ease-in-out infinite;
+        }
+
+        .wave-1 { top: 0; animation-delay: 0s; }
+        .wave-2 { top: 40px; animation-delay: 1s; }
+        .wave-3 { top: 80px; animation-delay: 2s; }
+
+        @keyframes wave-flow {
+            0%, 100% {
+                transform: translateX(-100%) scaleY(1);
+                opacity: 0;
+            }
+            50% {
+                transform: translateX(100%) scaleY(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Scanning Lines (AI Processing) */
+        .scan-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(17, 24, 39, 0.1),
+                rgba(17, 24, 39, 0.2),
+                rgba(17, 24, 39, 0.1),
+                transparent);
+            animation: scan 8s linear infinite;
+            opacity: 0;
+        }
+
+        .scan-line:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .scan-line:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .scan-line:nth-child(3) {
+            animation-delay: 4s;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Data Glow (subtle) */
+        .data-glow {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 400px;
+            background: radial-gradient(ellipse at center,
+                rgba(17, 24, 39, 0.08) 0%,
+                rgba(17, 24, 39, 0.04) 40%,
+                transparent 70%);
+            filter: blur(40px);
+            opacity: 0.7;
+            animation: glow-pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        /* Ensure content is above background */
+        .header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            width: 100%;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: rgba(248, 248, 247, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .hero {
+            max-width: 1000px;
+            margin: 80px auto 60px;
+            padding: 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(17, 24, 39, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: ai-pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes ai-pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: 'CelestiOS';
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            color: rgba(17, 24, 39, 0.3);
+            filter: blur(25px);
+            opacity: 0.4;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 80px;
+        }
+
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: var(--bg-card);
+            border: 2px solid var(--text-primary);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .google-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-card);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        .google-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .demo-section {
+            max-width: 900px;
+            margin: 0 auto 100px;
+            padding: 0 40px;
+        }
+
+        .demo-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: rgba(17, 24, 39, 0.08);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .demo-container:hover::before {
+            opacity: 1;
+        }
+
+        .screenshot-placeholder {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #f8f8f7 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screenshot-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(17, 24, 39, 0.08),
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .screenshot-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.1), rgba(17, 24, 39, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        .screenshot-placeholder-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .screenshot-placeholder-text svg {
+            width: 24px;
+            height: 24px;
+            opacity: 0.5;
+            animation: icon-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes icon-pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .features {
+            max-width: 900px;
+            margin: 0 auto 100px;
+            padding: 0 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--text-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .fade-in-delay {
+            animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                margin: 40px auto 40px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+        <!-- Data glow -->
+        <div class="data-glow"></div>
+
+        <!-- Grid patterns -->
+        <div class="grid-overlay"></div>
+        <div class="calendar-grid"></div>
+
+        <!-- AI Core -->
+        <div class="ai-core">
+            <div class="ai-core-ring ring-1"></div>
+            <div class="ai-core-ring ring-2"></div>
+            <div class="ai-core-ring ring-3"></div>
+        </div>
+
+
+        <!-- Circuit Board -->
+        <div class="circuit-board">
+            <div class="circuit-path circuit-path-h1"></div>
+            <div class="circuit-path circuit-path-h2"></div>
+            <div class="circuit-path circuit-path-v1"></div>
+            <div class="circuit-path circuit-path-v2"></div>
+        </div>
+
+        <!-- Scanning effect -->
+        <div class="scan-lines">
+            <div class="scan-line"></div>
+            <div class="scan-line"></div>
+            <div class="scan-line"></div>
+        </div>
+
+        <!-- Energy waves -->
+        <div class="energy-wave">
+            <div class="wave-path wave-1"></div>
+            <div class="wave-path wave-2"></div>
+            <div class="wave-path wave-3"></div>
+        </div>
+
+    </div>
+
+    <header class="header">
+        <a href="index" class="brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>CelestiOS</span>
+        </a>
+        <nav class="nav-links">
+            <a href="demo">Demo</a>
+            <a href="vision">Vision</a>
+            <a href="signin">Sign In</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero fade-in">
+            <h1>CelestiOS</h1>
+            <p class="subtitle">
+                AI-powered system that helps you plan your day using your calendar and energy
+            </p>
+
+            <div class="cta-section fade-in-delay">
+                <a href="signin" class="google-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Continue with Google Account
+                </a>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    or <a href="signup" style="color: var(--text-primary); font-weight: 500; text-decoration: underline;">create an account</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="demo-section fade-in-delay">
+            <div class="demo-container">
+                <div class="screenshot-placeholder">
+                    <img src="daily-checkin-preview.png" alt="Daily Check-in Interface Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <div class="feature-title">Calendar Integration</div>
+                    <div class="feature-desc">Seamlessly syncs with your calendar to understand your schedule and commitments</div>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    <div class="feature-title">Energy Tracking</div>
+                    <div class="feature-desc">Track your energy levels and get personalized recommendations for optimal productivity</div>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <circle cx="9" cy="10" r="1" fill="currentColor"/>
+                        <circle cx="12" cy="10" r="1" fill="currentColor"/>
+                        <circle cx="15" cy="10" r="1" fill="currentColor"/>
+                    </svg>
+                    <div class="feature-title">AI Insights</div>
+                    <div class="feature-desc">Get intelligent daily guidance based on your patterns, schedule, and energy</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="privacy">Privacy Policy</a>
+            <a href="terms">Terms of Service</a>
+            <a href="feedback">Contact</a>
+        </div>
+        <div class="footer-text">
+            &copy; 2026 CelestiOS. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://celesti.life/sitemap.xml
+
+# Disallow admin/auth pages from indexing
+Disallow: /reset-password
+Disallow: /forgot_password
+Disallow: /unsubscribe

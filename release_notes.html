@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Release Notes</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto 100px;
+            padding: 0 32px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .release-item {
+            margin-bottom: 48px;
+        }
+
+        .release-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .release-version {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .release-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .release-content ul {
+            padding-left: 20px;
+        }
+
+        .release-content li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="javascript:history.back()" class="brand">
+            <svg style="width: 20px; height: 20px; margin-right: 4px; color: var(--text-secondary);" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>celesti</span>
+        </a>
+        <div style="margin-left: auto; display: flex; gap: 24px; align-items: center;">
+            <a href="vision"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>Release Notes.</h1>
+        <p style="font-size: 1.15rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 48px;">
+            The latest updates, improvements, and fixes to celesti.
+        </p>
+
+        <div class="release-item">
+            <div class="release-date">March 10, 2026</div>
+            <div class="release-version">Version 0.5.0 — The "Aesthetics & Preferences" Update</div>
+            <div class="release-content">
+                <p>We've introduced several key features to make celesti feel like your true personal operating system.</p>
+                <ul>
+                    <li><span class="highlight">Dark Mode Support:</span> A beautiful dark theme implemented across every page, from Daily Check-in to Vision.</li>
+                    <li><span class="highlight">Preference Controls:</span> You can now edit your Daily Check-in time and timezone directly in the Settings page.</li>
+                    <li><span class="highlight">Dynamic Profile Management:</span> Update your display name and see it reflected instantly across the workspace.</li>
+                    <li><span class="highlight">Improved Layouts:</span> The Insights dashboard and settings have been streamlined for a cleaner experience.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="release-item">
+            <div class="release-date">March 5, 2026</div>
+            <div class="release-version">Version 0.4.5 — Insights Enhancement</div>
+            <div class="release-content">
+                <p>Focusing on the core value of data transparency and visualization.</p>
+                <ul>
+                    <li>Redesigned the Insights dashboard for better data clarity.</li>
+                    <li>Added "Mathematically Secure" encryption indicators.</li>
+                    <li>Introduced the "Release Notes" and "Help Center" portals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="release-item">
+            <div class="release-date">February 28, 2026</div>
+            <div class="release-version">Version 0.4.0 — Foundations</div>
+            <div class="release-content">
+                <p>The initial release of the core celesti experience.</p>
+                <ul>
+                    <li>Introduced the Daily Check-in flow.</li>
+                    <li>Built the baseline secure messaging infrastructure.</li>
+                    <li>Initial Google Calendar integration beta.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Terms of Service</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto 100px;
+            padding: 0 32px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-family: 'Lora', serif;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            margin: 48px 0 20px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        ul {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            line-height: 2;
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+        }
+
+        a {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: var(--text-primary);
+        }
+
+        .effective-date {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .info-box {
+            margin: 40px 0;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .info-box svg {
+            vertical-align: text-bottom;
+            margin-right: 8px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 48px 0;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="javascript:history.back()" class="brand">
+            <svg style="width: 20px; height: 20px; margin-right: 4px; color: var(--text-secondary);" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>celesti</span>
+        </a>
+        <div class="nav-links" style="display: flex; gap: 24px; align-items: center;">
+            <a href="daily_checkin" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Daily Check-in</a>
+            <a href="vision" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>Terms of Service</h1>
+
+        <div class="effective-date">
+            Effective Date: March 31, 2026
+        </div>
+
+        <p class="intro-text"><span class="highlight">Welcome to celesti.</span> These Terms of Service govern your use of our platform and services.</p>
+
+        <p>By accessing or using celesti, you agree to be bound by these terms. If you do not agree, please do not use our services.</p>
+
+        <hr>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>By creating an account or using celesti, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and our <a href="privacy">Privacy Policy</a>.</p>
+
+        <p>These terms apply to all users, including free and Pro subscribers.</p>
+
+        <hr>
+
+        <h2>2. Use of Service</h2>
+        <p><span class="highlight">celesti is designed to help you manage your daily rhythms, energy, and productivity.</span></p>
+
+        <p>You agree to use the service in accordance with all applicable laws and regulations. You may not:</p>
+
+        <ul>
+            <li>Use the service for any illegal or unauthorized purpose</li>
+            <li>Attempt to gain unauthorized access to our systems</li>
+            <li>Interfere with or disrupt the service</li>
+            <li>Transmit viruses, malware, or any harmful code</li>
+            <li>Impersonate others or misrepresent your affiliation</li>
+            <li>Scrape, copy, or redistribute content without permission</li>
+        </ul>
+
+        <hr>
+
+        <h2>3. Account Responsibilities</h2>
+        <p><span class="highlight">You are responsible for maintaining the security of your account.</span></p>
+
+        <p>You agree to:</p>
+
+        <ul>
+            <li>Provide accurate and complete information during registration</li>
+            <li>Keep your login credentials secure and confidential</li>
+            <li>Notify us immediately of any unauthorized access</li>
+            <li>Be responsible for all activity under your account</li>
+        </ul>
+
+        <p>We reserve the right to suspend or terminate accounts that violate these terms.</p>
+
+        <hr>
+
+        <h2>4. Data & Privacy</h2>
+        <p><span class="highlight">Your privacy and data security are fundamental to celesti.</span></p>
+
+        <p>We collect and use your data as described in our <a href="privacy">Privacy Policy</a>. Key points:</p>
+
+        <ul>
+            <li>Your data is encrypted and secure</li>
+            <li>We do not sell your personal information</li>
+            <li>You can export or delete your data at any time</li>
+            <li>Calendar and health device integrations can be disconnected anytime</li>
+            <li>Health data is deleted immediately when you disconnect a device</li>
+        </ul>
+
+        <hr>
+
+        <h2>5. Subscription & Payments</h2>
+        <p>celesti offers both free and Pro subscription tiers.</p>
+
+        <p><span class="highlight">Pro Subscription:</span></p>
+
+        <ul>
+            <li>Billed monthly or annually based on your selection</li>
+            <li>Automatically renews unless you cancel</li>
+            <li>You can cancel anytime from your <a href="settings">account settings</a></li>
+            <li>Cancellation takes effect at the end of the current billing period</li>
+            <li>No refunds for partial months or unused time</li>
+        </ul>
+
+        <p>We reserve the right to change pricing with 30 days' notice to active subscribers.</p>
+
+        <hr>
+
+        <h2>6. Intellectual Property</h2>
+        <p><span class="highlight">celesti and all related trademarks, logos, and content are our property.</span></p>
+
+        <p>You retain ownership of your personal data and content. By using celesti, you grant us a license to process and use your data solely to provide the service.</p>
+
+        <p>You may not copy, modify, distribute, or reverse engineer any part of celesti without permission.</p>
+
+        <hr>
+
+        <h2>7. Third-Party Integrations</h2>
+        <p><span class="highlight">celesti integrates with third-party services to enhance your productivity insights.</span></p>
+
+        <p>Supported integrations include:</p>
+
+        <ul>
+            <li><strong>Google Calendar:</strong> Read-only access to your calendar events for scheduling insights</li>
+            <li><strong>Oura Ring:</strong> Read-only access to sleep, readiness, and health metrics via Oura Cloud API</li>
+            <li><strong>Fitbit:</strong> Read-only access to activity, sleep, and heart rate data via Fitbit Web API</li>
+            <li><strong>Garmin:</strong> Read-only access to wellness and activity data via Garmin Connect API</li>
+            <li><strong>Apple Health:</strong> Read-only access to health and fitness data via HealthKit</li>
+        </ul>
+
+        <p><span class="highlight">Important Terms:</span></p>
+
+        <ul>
+            <li>Your use of third-party services is governed by their respective terms and privacy policies</li>
+            <li>We are not responsible for the practices, accuracy, or availability of third-party providers</li>
+            <li>You are responsible for complying with each provider's terms of service</li>
+            <li>You can disconnect any integration at any time from your settings</li>
+            <li>We are not liable for data sync failures or inaccuracies from third-party devices</li>
+        </ul>
+
+        <p>For health device integrations specifically: We rely on data provided by these devices and their APIs. We do not verify, validate, or guarantee the accuracy of health metrics from connected devices.</p>
+
+        <hr>
+
+        <h2>8. Service Availability</h2>
+        <p>We strive to maintain high availability, but we do not guarantee uninterrupted access to celesti.</p>
+
+        <p>We may perform maintenance, updates, or modifications that temporarily affect service availability. We are not liable for any downtime or data loss.</p>
+
+        <hr>
+
+        <h2>9. Termination</h2>
+        <p><span class="highlight">You may delete your account at any time from your settings.</span></p>
+
+        <p>We reserve the right to suspend or terminate your account if you:</p>
+
+        <ul>
+            <li>Violate these Terms of Service</li>
+            <li>Engage in fraudulent or abusive behavior</li>
+            <li>Pose a security or legal risk</li>
+        </ul>
+
+        <p>Upon termination, your access to celesti will cease, and your data may be deleted in accordance with our retention policies.</p>
+
+        <hr>
+
+        <h2>10. Disclaimers & Limitations of Liability</h2>
+        <p>celesti is provided "as is" without warranties of any kind, either express or implied.</p>
+
+        <p><span class="highlight">We do not guarantee:</span></p>
+
+        <ul>
+            <li>Accuracy, completeness, or timeliness of insights or recommendations</li>
+            <li>That the service will meet your specific requirements</li>
+            <li>That the service will be error-free or secure</li>
+        </ul>
+
+        <p>To the maximum extent permitted by law, we are not liable for any indirect, incidental, or consequential damages arising from your use of celesti.</p>
+
+        <p><span class="highlight">Health & Medical Disclaimer:</span></p>
+
+        <ul>
+            <li><strong>Not a medical device:</strong> celesti is not a medical device, healthcare provider, or diagnostic tool</li>
+            <li><strong>Informational purposes only:</strong> All insights, recommendations, and health metrics are for informational and productivity purposes only</li>
+            <li><strong>Not medical advice:</strong> Nothing in celesti should be considered medical advice, diagnosis, or treatment</li>
+            <li><strong>Consult professionals:</strong> Always consult qualified healthcare professionals for medical decisions</li>
+            <li><strong>Device data accuracy:</strong> Health data from connected devices (Oura, Fitbit, Garmin, Apple Health) is not verified or validated by celesti</li>
+            <li><strong>No liability for health decisions:</strong> We are not responsible for any health-related decisions or outcomes based on using celesti</li>
+            <li><strong>Emergency situations:</strong> Do not use celesti for emergency medical situations. Call emergency services immediately if needed</li>
+        </ul>
+
+        <p><span class="highlight">If you have any medical conditions, concerns about your health, or questions about exercise or activity levels, consult your physician before relying on insights from celesti or connected health devices.</span></p>
+
+        <hr>
+
+        <h2>11. Changes to Terms</h2>
+        <p>We may update these Terms of Service from time to time.</p>
+
+        <p>If we make material changes, we will notify you via email or through the service. Your continued use of celesti after changes are posted constitutes acceptance of the updated terms.</p>
+
+        <hr>
+
+        <h2>12. Governing Law</h2>
+        <p>These terms are governed by and construed in accordance with applicable laws. Any disputes will be resolved in the appropriate jurisdiction.</p>
+
+        <hr>
+
+        <h2>13. Contact</h2>
+        <p>If you have questions about these Terms of Service, you can reach us at:</p>
+
+        <ul>
+            <li><strong>Email:</strong> <a href="mailto:support@celesti.life">support@celesti.life</a></li>
+            <li><strong>Feedback form:</strong> <a href="feedback">Submit feedback</a></li>
+        </ul>
+
+        <p>We're here to help ensure you have a positive experience with celesti.</p>
+
+        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+            <strong>Developer Contact:</strong><br>
+            CelestiOS<br>
+            Email: <a href="mailto:support@celesti.life">support@celesti.life</a><br>
+            Website: <a href="https://celesti.life">https://celesti.life</a>
+        </p>
+
+        <div class="info-box">
+            <p>
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span class="highlight">Related:</span> See our <a href="privacy">Privacy Policy</a> for information about how we handle your data.
+            </p>
+        </div>
+
+        <hr>
+
+        <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+            Last updated: March 31, 2026
+        </p>
+    </div>
+</body>
+
+</html>

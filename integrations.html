@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Connected Apps</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            /* Minimalist Light Theme (Manus reference) */
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+
+            /* Text Colors */
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+
+            /* UI Elements */
+            --border-color: #f3f4f6;
+            --accent-blue: #111827;
+
+            /* Danger */
+            --danger-color: #ef4444;
+
+            /* Layout */
+            --sidebar-width: 240px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            background: transparent;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 16px;
+            gap: 12px;
+            z-index: 5;
+            transition: width 0.3s ease, padding 0.3s ease;
+            box-sizing: content-box;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+            align-items: center;
+            padding: 24px 0;
+        }
+
+        .sidebar.collapsed .brand-icon span,
+        .sidebar.collapsed .nav-icon span {
+            display: none;
+        }
+
+        .sidebar-header {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        .sidebar.collapsed .sidebar-header {
+            justify-content: center;
+            padding: 0;
+        }
+
+        .sidebar.collapsed .brand-icon {
+            display: flex;
+            padding: 0;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .sidebar.collapsed .brand-icon:hover {
+            background: var(--border-color);
+        }
+
+        /* Morph logic: Show logo by default, show toggle on hover when collapsed */
+        .brand-icon .brand-logo-svg {
+            display: block;
+        }
+
+        .brand-icon .brand-toggle-morph {
+            display: none;
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        .sidebar.collapsed .brand-icon:hover .brand-logo-svg {
+            display: none;
+        }
+
+        .sidebar.collapsed .brand-icon:hover .brand-toggle-morph {
+            display: block;
+        }
+
+        .sidebar.collapsed .sidebar-toggle-btn {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-icon {
+            padding: 0;
+            justify-content: center;
+            width: 48px;
+            margin: 0 auto;
+        }
+
+        .sidebar-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            padding: 6px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: var(--border-color);
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .brand-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .nav-icon {
+            width: 100%;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 16px;
+            gap: 16px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .nav-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .spacer {
+            flex: 1;
+        }
+
+        /* User Profile & Popup Menu */
+        .user-profile-section {
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+        }
+
+        .user-profile-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            gap: 12px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.2s;
+            border: none;
+            background: transparent;
+            text-align: left;
+        }
+
+        .user-profile-btn:hover {
+            background-color: var(--border-color);
+        }
+
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-info .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-info .plan {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .sidebar.collapsed .user-info {
+            display: none;
+        }
+
+        .sidebar.collapsed .user-profile-btn {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        /* Popup Menu */
+        .profile-popup {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            width: 240px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .profile-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .sidebar.collapsed .profile-popup {
+            left: calc(100% + 10px);
+            bottom: 0;
+        }
+
+        .popup-header {
+            padding: 8px 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .popup-item:hover {
+            background-color: rgba(243, 244, 246, 0.8);
+        }
+
+        .popup-item svg {
+            color: var(--text-secondary);
+        }
+
+        .popup-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 8px 0;
+        }
+
+        .sidebar.collapsed .user-info {
+            display: none;
+        }
+
+        .sidebar.collapsed .user-profile-btn {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        /* Popup Menu */
+        .profile-popup {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            width: 240px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .profile-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .popup-header {
+            padding: 8px 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .popup-item:hover {
+            background-color: rgba(243, 244, 246, 0.8);
+        }
+
+        .popup-item svg {
+            color: var(--text-secondary);
+        }
+
+        .popup-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 8px 0;
+        }
+
+        .workspace-split {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            position: relative;
+            background: transparent;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 100%;
+        }
+
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 40px;
+            overflow-y: auto;
+            background: transparent;
+            position: relative;
+            height: 100%;
+        }
+
+        .workspace-header {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+            pointer-events: none;
+        }
+
+        .what-is-link {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            pointer-events: auto;
+            padding-right: 72px;
+        }
+
+        .what-is-link:hover {
+            color: var(--text-primary);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title svg {
+            color: var(--text-secondary);
+        }
+
+        /* Integration Card — Enhanced */
+        .integration-card {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            gap: 16px;
+        }
+
+        .integration-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .integration-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #f8f9ff;
+            border: 1px solid #e8eaf6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .integration-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .integration-details h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ecfdf5;
+            color: #059669;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .status-chip::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-chip.disconnected {
+            background: #f3f4f6;
+            color: var(--text-secondary);
+        }
+
+        .status-chip.disconnected::before {
+            background: #9ca3af;
+        }
+
+        .integration-email {
+            margin: 0 0 6px 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .integration-desc {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 380px;
+        }
+
+        /* Buttons */
+        .btn-disconnect {
+            background-color: #ffffff;
+            color: var(--danger-color);
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .btn-disconnect:hover {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
+
+        .btn-connect {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .btn-connect:hover {
+            background-color: #374151;
+        }
+
+        /* Disconnect Confirmation Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .disconnect-dialog {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px 36px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            overflow: visible;
+            animation: dialogIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes dialogIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .dialog-icon {
+            width: 52px;
+            height: 52px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--danger-color);
+        }
+
+        .disconnect-dialog h2 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .disconnect-dialog p {
+            margin: 0 0 20px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .dialog-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .dialog-btn-cancel {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .dialog-btn-cancel:hover {
+            background: #f9fafb;
+        }
+
+        .dialog-btn-confirm {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            background: var(--danger-color);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            width: 100%;
+        }
+
+        .dialog-btn-confirm:hover {
+            opacity: 0.85;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <script src="api.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon" style="cursor: pointer;"
+                    onclick="if(document.querySelector('.sidebar').classList.contains('collapsed')) toggleSidebar(event)">
+                    <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 4 4 20 20 20" />
+                        <line x1="12" y1="20" x2="18" y2="10" />
+                        <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+                    </svg>
+                    <!-- Toggle icon shown on hover when collapsed -->
+                    <svg class="brand-toggle-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                    <span>celesti</span>
+                </div>
+                <button class="sidebar-toggle-btn" onclick="toggleSidebar(event)" title="Toggle Sidebar"><svg
+                        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg></button></div>
+            <div class="nav-links"><a href="daily_checkin" class="nav-icon" title="Daily Check-in">
+                    <!-- Chat/Checkin icon --><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg><span>Daily Check-in</span>
+                </a><a href="insights" class="nav-icon" title="Insights">
+                    <!-- Grid/Dashboard icon --><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg><span>Insights</span>
+                </a></div>
+            <div class="spacer"></div><a href="feedback" class="nav-icon" title="Feedback"
+                style="margin-bottom: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                    </path>
+                </svg><span>Feedback</span></a>
+            <div class="user-profile-section">
+                <!-- Trigger Button --><button class="user-profile-btn" onclick="toggleProfileMenu(event)">
+                    <div class="user-avatar-sm">JM</div>
+                    <div class="user-info"><span class="name" id="userNameProfile">Guest User</span><span
+                            class="plan">Plus</span></div>
+                </button>
+                <!-- Popup Menu -->
+                <div class="profile-popup" id="profilePopup">
+                    <div class="popup-header">
+                        <div class="user-avatar-sm">JM</div>
+                        <div style="display:flex; flex-direction: column;"><span
+                                style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);"
+                                id="userNamePopup">Guest User</span><span
+                                style="font-size: 0.75rem; color: var(--text-secondary);">@username</span>
+                        </div>
+                    </div><a href="integrations" class="popup-item"><svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>Connected Apps </a><a href="settings" class="popup-item"><svg width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>Settings </a>
+                    <div class="popup-divider"></div>
+                    <a href="help_center" class="popup-item"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            Help
+                        </div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--text-secondary); opacity: 0.5;">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                    <div class="popup-divider"></div><a href="signin" class="popup-item"
+                        style="color: var(--danger-color);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>Log out </a>
+                </div>
+            </div>
+        </div>
+        <!-- Absolute Header Link -->
+        <div
+            style="position: absolute; top: 24px; right: 40px; z-index: 101; display: flex; align-items: center; justify-content: flex-end; gap: 24px; width: calc(100% - var(--sidebar-width)); pointer-events: none;">
+            <a href="vision"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; pointer-events: auto;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px; pointer-events: auto;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+        </div>
+        <!-- Main Content Area -->
+        <div class="workspace-split">
+            <div class="chat-panel">
+                <div class="workspace">
+                    <div class="settings-container">
+                        <div class="settings-header">
+                            <h1>Connected Apps</h1>
+                            <p>Manage integrations with celesti to automate your Life.</p>
+                        </div>
+                        <!-- Integrations Section -->
+                        <div class="settings-section">
+                            <h2 class="section-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>Connections </h2>
+                            <div class="integration-card" id="calendarIntegration">
+                                <div class="integration-info">
+                                    <div class="integration-icon-wrap">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name-row">
+                                            <h3>Google Calendar</h3><span class="status-chip"
+                                                id="calendarChip">Connected</span>
+                                        </div>
+                                        <p id="calendarStatusText" class="integration-email">
+                                            user@example.com</p>
+                                        <p class="integration-desc">Sync your schedule so celesti can
+                                            surface smarter daily insights.</p>
+                                    </div>
+                                </div><button class="btn-disconnect" id="toggleCalendarBtn"
+                                    onclick="handleDisconnectClick()">Disconnect</button>
+                            </div>
+                            <!-- Microsoft Calendar Card -->
+                            <div class="integration-card" id="microsoftIntegration" style="margin-top: 20px;">
+                                <div class="integration-info">
+                                    <div class="integration-icon-wrap">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name-row">
+                                            <h3>Outlook Calendar</h3><span class="status-chip disconnected"
+                                                id="microsoftChip">Not connected</span>
+                                        </div>
+                                        <p id="microsoftStatusText" class="integration-email">
+                                            Connect your work calendar</p>
+                                        <p class="integration-desc">Merge work events with personal schedule for complete daily view.</p>
+                                    </div>
+                                </div><button class="btn-connect" id="toggleMicrosoftBtn"
+                                    onclick="handleMicrosoftClick()">Connect</button>
+                            </div>
+                        </div>
+                        <!-- Health Devices Section -->
+                        <div class="settings-section" style="margin-top: 40px;">
+                            <h2 class="section-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 16v-4"></path>
+                                    <path d="M12 8h.01"></path>
+                                </svg>Health Devices </h2>
+                            <div class="integration-card" id="ouraIntegration">
+                                <div class="integration-info">
+                                    <div class="integration-icon-wrap" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-color: #667eea;">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <circle cx="12" cy="12" r="6"></circle>
+                                        </svg>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name-row">
+                                            <h3>Oura Ring</h3><span class="status-chip disconnected"
+                                                id="ouraChip">Not connected</span>
+                                        </div>
+                                        <p id="ouraStatusText" class="integration-email">
+                                            Connect to enable energy-aware scheduling</p>
+                                        <p class="integration-desc">Tracks: Sleep · Readiness · HRV · Activity</p>
+                                    </div>
+                                </div><button class="btn-connect" id="toggleOuraBtn"
+                                    onclick="handleOuraClick()">Connect</button>
+                            </div>
+                            <!-- Fitbit Card -->
+                            <div class="integration-card" id="fitbitIntegration" style="margin-top: 20px;">
+                                <div class="integration-info">
+                                    <div class="integration-icon-wrap" style="background: linear-gradient(135deg, #00B0B9 0%, #00838F 100%); border-color: #00B0B9;">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name-row">
+                                            <h3>Fitbit</h3><span class="status-chip disconnected"
+                                                id="fitbitChip">Not connected</span>
+                                        </div>
+                                        <p id="fitbitStatusText" class="integration-email">
+                                            Connect to sync your fitness data</p>
+                                        <p class="integration-desc">Tracks: Sleep · Heart Rate · HRV · Steps · Calories</p>
+                                    </div>
+                                </div><button class="btn-connect" id="toggleFitbitBtn"
+                                    onclick="handleFitbitClick()">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Disconnect Confirmation Modal -->
+    <div class="modal-overlay" id="disconnectModal" onclick="closeDisconnectModal(event)">
+        <div class="disconnect-dialog">
+            <div class="dialog-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg></div>
+            <h2 id="disconnectModalTitle">Disconnect Google Calendar?</h2>
+            <p id="disconnectModalMessage">Your schedule will no longer sync and celesti insights will stop updating based on your calendar
+                events.</p>
+            <div class="dialog-actions">
+                <button class="dialog-btn-confirm" onclick="confirmDisconnect()">Yes, Disconnect</button>
+                <button class="dialog-btn-cancel" onclick="closeDisconnectModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script>let isConnected = localStorage.getItem('calendar_connected') === 'true';
+        let isOuraConnected = false;
+        let pendingDisconnectProvider = null; // Track which provider to disconnect
+
+        function toggleSidebar(e) {
+            if (e) e.preventDefault();
+            const sidebar = document.querySelector('.sidebar');
+
+            if (sidebar) {
+                sidebar.classList.toggle('collapsed');
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed ? 'true' : 'false');
+            }
+        }
+
+        function handleDisconnectClick() {
+            if (!isConnected) {
+                // If not connected, just connect directly
+                doConnect();
+                return;
+            }
+
+            // Set provider and update modal text
+            pendingDisconnectProvider = 'calendar';
+            document.getElementById('disconnectModalTitle').textContent = 'Disconnect Google Calendar?';
+            document.getElementById('disconnectModalMessage').textContent = 'Your schedule will no longer sync and celesti insights will stop updating based on your calendar events.';
+
+            // Show confirmation modal
+            document.getElementById('disconnectModal').classList.add('active');
+        }
+
+        function handleOuraClick() {
+            if (!isOuraConnected) {
+                // If not connected, connect
+                connectOura();
+                return;
+            }
+
+            // Set provider and update modal text
+            pendingDisconnectProvider = 'oura';
+            document.getElementById('disconnectModalTitle').textContent = 'Disconnect Oura Ring?';
+            document.getElementById('disconnectModalMessage').textContent = 'Your health data will no longer sync and energy-aware scheduling will be disabled.';
+
+            // Show confirmation modal
+            document.getElementById('disconnectModal').classList.add('active');
+        }
+
+        function closeDisconnectModal(e) {
+            // Close if clicking backdrop (not dialog itself)
+            if (e && e.target !== document.getElementById('disconnectModal')) return;
+            document.getElementById('disconnectModal').classList.remove('active');
+        }
+
+        async function confirmDisconnect() {
+            document.getElementById('disconnectModal').classList.remove('active');
+
+            if (pendingDisconnectProvider === 'calendar') {
+                // Call backend to disconnect calendar
+                const result = await CelestiAPI.disconnectCalendar();
+
+                if (!result.ok) {
+                    console.error('[Integrations] Failed to disconnect calendar:', result.error);
+                    alert('Failed to disconnect calendar. Please try again.');
+                    return;
+                }
+
+                console.log('[Integrations] Calendar disconnected successfully from backend');
+
+                // Update UI after successful backend disconnect
+                const btn = document.getElementById('toggleCalendarBtn');
+                const chip = document.getElementById('calendarChip');
+                const statusText = document.getElementById('calendarStatusText');
+
+                if (btn) {
+                    btn.textContent = 'Connect';
+                    btn.className = 'btn-connect';
+                    btn.onclick = handleDisconnectClick;
+                }
+
+                if (chip) {
+                    chip.textContent = 'Not connected';
+                    chip.className = 'status-chip disconnected';
+                }
+
+                if (statusText) statusText.textContent = 'Connect to sync your daily schedule.';
+                isConnected = false;
+                localStorage.setItem('calendar_connected', 'false');
+                localStorage.setItem('celesti_calendarConnected', 'false');
+            } else if (pendingDisconnectProvider === 'oura') {
+                // Call backend to disconnect Oura
+                await disconnectOura();
+            } else if (pendingDisconnectProvider === 'fitbit') {
+                // Call backend to disconnect Fitbit
+                await disconnectFitbit();
+            } else if (pendingDisconnectProvider === 'microsoft') {
+                // Call backend to disconnect Microsoft
+                await disconnectMicrosoft();
+            }
+
+            pendingDisconnectProvider = null;
+        }
+
+        function doConnect() {
+            // loginViaGoogle() will automatically store returnUrl since we're not on an auth page
+            CelestiAPI.loginViaGoogle();
+        }
+
+        // Called after OAuth callback to update UI with real connected state
+        function showConnectedState() {
+            const btn = document.getElementById('toggleCalendarBtn');
+            const chip = document.getElementById('calendarChip');
+            const statusText = document.getElementById('calendarStatusText');
+
+            if (btn) {
+                btn.textContent = 'Disconnect';
+                btn.className = 'btn-disconnect';
+                btn.onclick = handleDisconnectClick;
+            }
+
+            if (chip) {
+                chip.textContent = 'Connected';
+                chip.className = 'status-chip';
+            }
+
+            const savedEmail = localStorage.getItem('celesti_userEmail');
+            const savedName = localStorage.getItem('celesti_userName') || 'User';
+            if (statusText) {
+                statusText.textContent = savedEmail || (savedName.toLowerCase().replace(' ', '.') + '@example.com');
+            }
+            isConnected = true;
+            localStorage.setItem('calendar_connected', 'true');
+            localStorage.setItem('celesti_calendarConnected', 'true');
+        }
+
+        function toggleCalendar() {
+            handleDisconnectClick();
+        }
+
+        // ========================================
+        // Oura Ring Functions
+        // ========================================
+
+        function connectOura() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.error('[Integrations] No user ID found');
+                alert('Please sign in first');
+                return;
+            }
+
+            const backendUrl = CelestiAPI.BASE_URL;
+            window.location.href = `${backendUrl}/auth/oura/login?user_id=${userId}`;
+        }
+
+        async function disconnectOura() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.error('[Integrations] No user ID found');
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/api/health/disconnect?user_id=${userId}&provider=oura`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to disconnect Oura');
+                }
+
+                console.log('[Integrations] Oura disconnected successfully');
+                showOuraDisconnectedState();
+            } catch (error) {
+                console.error('[Integrations] Failed to disconnect Oura:', error);
+                alert('Failed to disconnect Oura Ring. Please try again.');
+            }
+        }
+
+        async function checkOuraConnection() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.warn('[Integrations] No user_id in localStorage - user may not be signed in');
+                showOuraDisconnectedState();
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/api/health/status?user_id=${userId}&provider=oura`);
+
+                if (!response.ok) {
+                    console.error('[Integrations] Backend returned error:', response.status);
+                    showOuraDisconnectedState();
+                    return;
+                }
+
+                const data = await response.json();
+                console.log('[Integrations] Oura connection status:', data);
+
+                if (data.connected) {
+                    showOuraConnectedState(data);
+                } else {
+                    showOuraDisconnectedState();
+                }
+            } catch (error) {
+                console.error('[Integrations] Failed to check Oura connection:', error);
+                showOuraDisconnectedState();
+            }
+        }
+
+        function showOuraConnectedState(data) {
+            const btn = document.getElementById('toggleOuraBtn');
+            const chip = document.getElementById('ouraChip');
+            const statusText = document.getElementById('ouraStatusText');
+
+            if (btn) {
+                btn.textContent = 'Disconnect';
+                btn.className = 'btn-disconnect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Connected';
+                chip.className = 'status-chip';
+            }
+
+            if (statusText) {
+                const lastSynced = data.last_synced_at ? 'Last synced: ' + new Date(data.last_synced_at).toLocaleString() : 'Connected';
+                statusText.textContent = lastSynced;
+            }
+
+            isOuraConnected = true;
+        }
+
+        function showOuraDisconnectedState() {
+            const btn = document.getElementById('toggleOuraBtn');
+            const chip = document.getElementById('ouraChip');
+            const statusText = document.getElementById('ouraStatusText');
+
+            if (btn) {
+                btn.textContent = 'Connect';
+                btn.className = 'btn-connect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Not connected';
+                chip.className = 'status-chip disconnected';
+            }
+
+            if (statusText) {
+                statusText.textContent = 'Connect to enable energy-aware scheduling';
+            }
+
+            isOuraConnected = false;
+        }
+
+        // ========================================
+        // Fitbit Functions
+        // ========================================
+
+        let isFitbitConnected = false;
+
+        function connectFitbit() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.error('[Integrations] No user ID found');
+                alert('Please sign in first');
+                return;
+            }
+
+            const backendUrl = CelestiAPI.BASE_URL;
+            window.location.href = `${backendUrl}/auth/fitbit/login?user_id=${userId}`;
+        }
+
+        async function disconnectFitbit() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.error('[Integrations] No user ID found');
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/api/health/disconnect?user_id=${userId}&provider=fitbit`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to disconnect Fitbit');
+                }
+
+                console.log('[Integrations] Fitbit disconnected successfully');
+                showFitbitDisconnectedState();
+            } catch (error) {
+                console.error('[Integrations] Failed to disconnect Fitbit:', error);
+                alert('Failed to disconnect Fitbit. Please try again.');
+            }
+        }
+
+        async function disconnectMicrosoft() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.error('[Integrations] No user ID found');
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/auth/microsoft/disconnect?user_id=${encodeURIComponent(userId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to disconnect Microsoft calendar');
+                }
+
+                console.log('[Integrations] Microsoft calendar disconnected successfully');
+                showMicrosoftDisconnectedState();
+            } catch (error) {
+                console.error('[Integrations] Failed to disconnect Microsoft:', error);
+                alert('Failed to disconnect Outlook calendar. Please try again.');
+            }
+        }
+
+        async function checkFitbitConnection() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.warn('[Integrations] No user_id in localStorage - user may not be signed in');
+                showFitbitDisconnectedState();
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/api/health/status?user_id=${userId}&provider=fitbit`);
+
+                if (!response.ok) {
+                    console.error('[Integrations] Backend returned error:', response.status);
+                    showFitbitDisconnectedState();
+                    return;
+                }
+
+                const data = await response.json();
+                console.log('[Integrations] Fitbit connection status:', data);
+
+                if (data.connected) {
+                    showFitbitConnectedState(data);
+                } else {
+                    showFitbitDisconnectedState();
+                }
+            } catch (error) {
+                console.error('[Integrations] Failed to check Fitbit connection:', error);
+                showFitbitDisconnectedState();
+            }
+        }
+
+        async function checkMicrosoftConnection() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                console.warn('[Integrations] No user_id in localStorage - user may not be signed in');
+                showMicrosoftDisconnectedState();
+                return;
+            }
+
+            try {
+                const backendUrl = CelestiAPI.BASE_URL;
+                const response = await fetch(`${backendUrl}/auth/microsoft/status?user_id=${userId}`);
+
+                if (!response.ok) {
+                    console.error('[Integrations] Backend returned error:', response.status);
+                    showMicrosoftDisconnectedState();
+                    return;
+                }
+
+                const data = await response.json();
+                console.log('[Integrations] Microsoft connection status:', data);
+
+                if (data.connected) {
+                    showMicrosoftConnectedState();
+                } else {
+                    showMicrosoftDisconnectedState();
+                }
+            } catch (error) {
+                console.error('[Integrations] Failed to check Microsoft connection:', error);
+                showMicrosoftDisconnectedState();
+            }
+        }
+
+        function handleFitbitClick() {
+            if (!isFitbitConnected) {
+                connectFitbit();
+                return;
+            }
+
+            // Set provider and update modal text
+            pendingDisconnectProvider = 'fitbit';
+            document.getElementById('disconnectModalTitle').textContent = 'Disconnect Fitbit?';
+            document.getElementById('disconnectModalMessage').textContent = 'Your fitness and health data will no longer sync and energy-aware scheduling will be disabled.';
+
+            // Show confirmation modal
+            document.getElementById('disconnectModal').classList.add('active');
+        }
+
+        function showFitbitConnectedState(data) {
+            const btn = document.getElementById('toggleFitbitBtn');
+            const chip = document.getElementById('fitbitChip');
+            const statusText = document.getElementById('fitbitStatusText');
+
+            if (btn) {
+                btn.textContent = 'Disconnect';
+                btn.className = 'btn-disconnect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Connected';
+                chip.className = 'status-chip';
+            }
+
+            if (statusText) {
+                const lastSynced = data.last_synced_at ? 'Last synced: ' + new Date(data.last_synced_at).toLocaleString() : 'Connected';
+                statusText.textContent = lastSynced;
+            }
+
+            isFitbitConnected = true;
+        }
+
+        function showFitbitDisconnectedState() {
+            const btn = document.getElementById('toggleFitbitBtn');
+            const chip = document.getElementById('fitbitChip');
+            const statusText = document.getElementById('fitbitStatusText');
+
+            if (btn) {
+                btn.textContent = 'Connect';
+                btn.className = 'btn-connect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Not connected';
+                chip.className = 'status-chip disconnected';
+            }
+
+            if (statusText) {
+                statusText.textContent = 'Connect to sync your fitness data';
+            }
+
+            isFitbitConnected = false;
+        }
+
+        // ============================================
+        // Microsoft Calendar Functions
+        // ============================================
+        let isMicrosoftConnected = false;
+
+        function connectMicrosoft() {
+            const userId = localStorage.getItem('celesti_userId');
+            if (!userId) {
+                alert('Please log in first');
+                return;
+            }
+
+            console.log('[Microsoft] Initiating OAuth flow...');
+            const backendUrl = CelestiAPI.BASE_URL;
+            window.location.href = `${backendUrl}/auth/microsoft/login?user_id=${userId}`;
+        }
+
+        function handleMicrosoftClick() {
+            if (!isMicrosoftConnected) {
+                connectMicrosoft();
+                return;
+            }
+
+            // Set provider and update modal text
+            pendingDisconnectProvider = 'microsoft';
+            document.getElementById('disconnectModalTitle').textContent = 'Disconnect Outlook Calendar?';
+            document.getElementById('disconnectModalMessage').textContent = 'Your work calendar will no longer be merged with your schedule.';
+
+            // Show confirmation modal
+            document.getElementById('disconnectModal').classList.add('active');
+        }
+
+        function showMicrosoftConnectedState() {
+            const btn = document.getElementById('toggleMicrosoftBtn');
+            const chip = document.getElementById('microsoftChip');
+            const statusText = document.getElementById('microsoftStatusText');
+
+            if (btn) {
+                btn.textContent = 'Disconnect';
+                btn.className = 'btn-disconnect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Connected';
+                chip.className = 'status-chip';
+            }
+
+            if (statusText) {
+                statusText.textContent = 'Work calendar connected';
+            }
+
+            isMicrosoftConnected = true;
+        }
+
+        function showMicrosoftDisconnectedState() {
+            const btn = document.getElementById('toggleMicrosoftBtn');
+            const chip = document.getElementById('microsoftChip');
+            const statusText = document.getElementById('microsoftStatusText');
+
+            if (btn) {
+                btn.textContent = 'Connect';
+                btn.className = 'btn-connect';
+            }
+
+            if (chip) {
+                chip.textContent = 'Not connected';
+                chip.className = 'status-chip disconnected';
+            }
+
+            if (statusText) {
+                statusText.textContent = 'Connect your work calendar';
+            }
+
+            isMicrosoftConnected = false;
+        }
+
+        function toggleProfileMenu(e) {
+            if (e) e.stopPropagation();
+            const popup = document.getElementById('profilePopup');
+
+            if (popup) {
+                popup.classList.toggle('active');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // Restore sidebar state
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                const sidebar = document.querySelector('.sidebar');
+                if (sidebar) sidebar.classList.add('collapsed');
+            }
+
+            // ── Check for OAuth callback params ──
+            const urlParams = new URLSearchParams(window.location.search);
+            const connectedProvider = urlParams.get('connected');
+            const microsoftParam = urlParams.get('microsoft');
+
+            // Handle Microsoft OAuth callback (uses different URL param)
+            if (microsoftParam === 'connected') {
+                console.log('[Integrations] Microsoft OAuth callback detected');
+
+                // Check if we should return to a different page
+                const returnUrl = localStorage.getItem('celesti_returnUrl');
+                if (returnUrl) {
+                    console.log('[Integrations] Redirecting back to:', returnUrl);
+                    localStorage.removeItem('celesti_returnUrl');
+                    window.location.href = returnUrl;
+                    return;
+                }
+
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Refresh connection status
+                await checkMicrosoftConnection();
+            }
+
+            if (connectedProvider === 'oura') {
+                console.log('[Integrations] Oura OAuth callback detected - backend already synced data');
+
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Refresh connection status (backend already synced data during OAuth)
+                await checkOuraConnection();
+            }
+
+            if (connectedProvider === 'fitbit') {
+                console.log('[Integrations] Fitbit OAuth callback detected - backend already synced data');
+
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Refresh connection status (backend already synced data during OAuth)
+                await checkFitbitConnection();
+            }
+
+            const authResult = CelestiAPI.handleAuthCallback();
+            if (authResult.hasAuth) {
+                console.log('[Integrations] OAuth callback detected!');
+                showConnectedState();
+
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                // Sync calendar with backend
+                const syncResult = await CelestiAPI.syncCalendar(CelestiAPI.todayStr());
+                if (syncResult.ok) {
+                    console.log('[Integrations] Calendar synced successfully after OAuth.');
+                } else {
+                    console.warn('[Integrations] Calendar sync failed:', syncResult.error);
+                }
+            }
+
+            // Check Oura connection status on page load
+            await checkOuraConnection();
+
+            // Check Fitbit connection status on page load
+            await checkFitbitConnection();
+
+            // Check Microsoft connection status on page load
+            await checkMicrosoftConnection();
+
+            // Sync Calendar UI on load
+            const btn = document.getElementById('toggleCalendarBtn');
+            const statusText = document.getElementById('calendarStatusText');
+            const chip = document.getElementById('calendarChip');
+            const savedName2 = localStorage.getItem('celesti_userName') || 'User';
+
+            if (isConnected) {
+                if (btn) { btn.textContent = 'Disconnect'; btn.className = 'btn-disconnect'; }
+                if (chip) { chip.textContent = 'Connected'; chip.className = 'status-chip'; }
+                const emailForDisplay = localStorage.getItem('celesti_userEmail') || (savedName2.toLowerCase().replace(' ', '.') + '@example.com');
+                if (statusText) statusText.textContent = emailForDisplay;
+            } else {
+                if (btn) { btn.textContent = 'Connect'; btn.className = 'btn-connect'; }
+                if (chip) { chip.textContent = 'Not connected'; chip.className = 'status-chip disconnected'; }
+                if (statusText) statusText.textContent = 'Connect to sync your daily schedule.';
+            }
+
+            // Load saved name on init if present
+            const savedName = localStorage.getItem('celesti_userName') || 'User';
+            const nameElements = document.querySelectorAll('.user-info .name, #userNamePopup');
+
+            nameElements.forEach(el => {
+                if (el) el.innerText = savedName;
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function (e) {
+                const popup = document.getElementById('profilePopup');
+                const btn = document.querySelector('.user-profile-btn');
+
+                if (popup && popup.classList.contains('active')) {
+                    if (!popup.contains(e.target) && !btn.contains(e.target)) {
+                        popup.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

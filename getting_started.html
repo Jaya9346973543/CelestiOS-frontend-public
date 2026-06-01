@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Getting Started</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto 100px;
+            padding: 0 32px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.8rem;
+            margin: 40px 0 16px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--text-primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="javascript:history.back()" class="brand">
+            <svg style="width: 20px; height: 20px; margin-right: 4px; color: var(--text-secondary);" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>celesti</span>
+        </a>
+        <div style="margin-left: auto; display: flex; gap: 24px; align-items: center;">
+            <a href="vision"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo"
+                style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;"
+                onmouseover="this.style.color='var(--text-primary)'"
+                onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>Getting Started.</h1>
+        <p>Welcome to celesti. Let's walk through the basics of setting up your space and maximizing your productivity.</p>
+
+        <h2>1. Your Daily Check-in</h2>
+        <p>Every morning (or whenever you start your day), begin with a <span class="highlight">Daily Check-in</span>. It's a quick, interactive conversation that helps celesti understand your energy levels and priorities.</p>
+        <ul>
+            <li>Respond to prompts about your sleep and mood.</li>
+            <li>Define your #1 priority for the day.</li>
+            <li>Set your intended work hours to help the AI suggest a balanced schedule.</li>
+        </ul>
+
+        <h2>2. Connect Your Calendar</h2>
+        <p>For the full celesti experience, head over to the <a href="integrations" style="color: var(--text-primary); font-weight: 600;">Integrations</a> page. Connecting your Google Calendar allows us to:</p>
+        <ul>
+            <li>Surface upcoming meetings directly in your dashboard.</li>
+            <li>Analyze your schedule to find "Deep Work" pockets.</li>
+            <li>Provide a post-day breakdown of how you spent your time.</li>
+        </ul>
+
+        <h2>3. Explore Your Insights</h2>
+        <p>The <span class="highlight">Insights</span> page is your command center. Once you've checked in and connected your calendar, you'll see a personalized breakdown of your day, including energy forecasting and focus suggestions.</p>
+
+        <h2>4. Personalize Your Space</h2>
+        <p>Visit <a href="settings" style="color: var(--text-primary); font-weight: 600;">Settings</a> to make celesti your own. You can update your display name, toggle between Light and Dark mode, and manage your account preferences.</p>
+
+
+    </div>
+</body>
+
+</html>

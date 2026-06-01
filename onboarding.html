@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Welcome</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="api.js"></script>
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #f3f4f6;
+            --input-border: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .logo-container svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo-container span {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.8rem;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: white;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            appearance: none;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 0.7rem;
+        }
+
+        .btn {
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #374151;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .prefilled-note {
+            font-size: 0.8rem;
+            color: #22c55e;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .prefilled-note.show {
+            display: block;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 4 4 20 20 20" />
+                    <line x1="12" y1="20" x2="18" y2="10" />
+                    <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+                </svg>
+                <span>celesti</span>
+            </div>
+            <h1>Welcome! Let's get to know you</h1>
+            <p class="subtitle">Help us personalize your daily insights</p>
+        </div>
+
+        <form onsubmit="handleOnboarding(event)">
+            <div class="form-group">
+                <label>First Name</label>
+                <input id="signupName" type="text" placeholder="e.g. Alex" required>
+                <div class="prefilled-note" id="nameNote">✓ Auto-filled from your Google account</div>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input id="signupAge" type="number" placeholder="28" required>
+            </div>
+
+            <div class="form-group">
+                <label>Profession</label>
+                <input id="signupProfession" type="text" placeholder="e.g. Founder, Developer" required>
+            </div>
+
+            <div class="form-group">
+                <label>Short-Term Goal</label>
+                <input id="signupGoal" type="text" placeholder="e.g. Launching V1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Timezone</label>
+                <div class="select-wrapper">
+                    <select id="signupTimezone" required>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Daily Insight Time</label>
+                <div class="select-wrapper">
+                    <select id="signupInsightTime" required>
+                        <option value="" disabled selected>Select time</option>
+                        <option value="morning">Morning (7:00 AM)</option>
+                        <option value="evening">Evening (6:00 PM)</option>
+                        <option value="night">Night (9:00 PM)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">Continue to Workspace</button>
+        </form>
+    </div>
+
+    <script>
+        // Populate timezone dropdown
+        (function() {
+            const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+            const tzSelect = document.getElementById('signupTimezone');
+
+            const timezones = [
+                'America/New_York',
+                'America/Chicago',
+                'America/Denver',
+                'America/Los_Angeles',
+                'America/Phoenix',
+                'America/Anchorage',
+                'Pacific/Honolulu',
+                'Europe/London',
+                'Europe/Berlin',
+                'Asia/Kolkata',
+                'Asia/Tokyo',
+                'Australia/Sydney',
+                'UTC',
+            ];
+
+            if (!timezones.includes(detectedTz)) {
+                timezones.unshift(detectedTz);
+            }
+
+            timezones.forEach(tz => {
+                const opt = document.createElement('option');
+                opt.value = tz;
+                opt.textContent = tz.replace(/_/g, ' ');
+                if (tz === detectedTz) opt.selected = true;
+                tzSelect.appendChild(opt);
+            });
+        })();
+
+        // Auto-fill name from localStorage if available
+        (function() {
+            const savedName = localStorage.getItem('celesti_userName');
+            if (savedName) {
+                const firstName = savedName.split(' ')[0];
+                document.getElementById('signupName').value = firstName;
+                document.getElementById('nameNote').classList.add('show');
+            }
+        })();
+
+        // Handle onboarding form submission
+        async function handleOnboarding(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('signupName').value.trim();
+            const age = document.getElementById('signupAge').value;
+            const profession = document.getElementById('signupProfession').value.trim();
+            const goal = document.getElementById('signupGoal').value.trim();
+            const timezone = document.getElementById('signupTimezone').value;
+            const insightTime = document.getElementById('signupInsightTime').value;
+
+            console.log('[Onboarding] Submitting profile:', { name, age, profession, goal, timezone, insightTime });
+
+            // Save to localStorage
+            localStorage.setItem('celesti_userName', name);
+            localStorage.setItem('celesti_age', age);
+            localStorage.setItem('celesti_profession', profession);
+            localStorage.setItem('celesti_goal', goal);
+            localStorage.setItem('celesti_timezone', timezone);
+            localStorage.setItem('celesti_insightTime', insightTime);
+            localStorage.setItem('celesti_setupCompleted', 'true');
+
+            // Clear calendar flags - user needs to connect after onboarding
+            localStorage.removeItem('calendar_connected');
+            localStorage.removeItem('celesti_calendarConnected');
+            localStorage.removeItem('calendar_skipped');
+
+            // Send to backend
+            if (CelestiAPI.isAuthenticated()) {
+                const btn = document.getElementById('submitBtn');
+                btn.textContent = 'Saving...';
+                btn.disabled = true;
+
+                const result = await CelestiAPI.updateProfile({
+                    name: name,
+                    age: parseInt(age),
+                    profession: profession,
+                    short_term_goal: goal,
+                    timezone: timezone,
+                    insight_time: insightTime,
+                });
+
+                if (result.ok) {
+                    console.log('[Onboarding] Profile saved to backend.');
+                } else {
+                    console.warn('[Onboarding] Backend save failed:', result.error);
+                }
+            }
+
+            // Redirect to daily check-in
+            window.location.href = 'daily_checkin';
+        }
+    </script>
+</body>
+
+</html>

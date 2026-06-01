@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="../api.js"></script>
+    <script>
+        /**
+         * dashboard.html
+         * Purpose: Handle backend redirects to /dashboard (e.g. after OAuth).
+         * This captures parameters and routes users to the correct app page.
+         */
+        (async function() {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('token') || params.get('access_token');
+            const userId = params.get('user_id') || params.get('id');
+            const email = params.get('email');
+            const name = params.get('name');
+
+            console.log('[Dashboard] ===== OAUTH CALLBACK DEBUG =====');
+            console.log('[Dashboard] URL params:', { userId, email, name, token: !!token });
+
+            // Check if user came from a page to connect calendar (returnUrl exists)
+            const returnUrl = localStorage.getItem('celesti_returnUrl') || '';
+            console.log('[Dashboard] returnUrl from localStorage:', returnUrl);
+            console.log('[Dashboard] calendar_connected:', localStorage.getItem('calendar_connected'));
+            console.log('[Dashboard] All localStorage keys:', Object.keys(localStorage).filter(k => k.startsWith('celesti_')));
+
+            if (userId || token) {
+                if (userId) localStorage.setItem('celesti_userId', userId);
+                if (token) localStorage.setItem('celesti_authToken', token);
+                if (email) localStorage.setItem('celesti_userEmail', email);
+                if (name) localStorage.setItem('celesti_userName', name);
+
+                // If returnUrl exists, this is a calendar connection (not initial signup)
+                if (returnUrl) {
+                    console.log('[Dashboard] HAS returnUrl → treating as calendar connection');
+                    localStorage.setItem('calendar_connected', 'true');
+                    localStorage.setItem('celesti_calendarConnected', 'true');
+                } else {
+                    console.log('[Dashboard] NO returnUrl → this is initial signup/signin');
+                }
+            }
+
+            if (returnUrl) {
+                // User was connecting calendar → go back to where they came from
+                console.log('[Dashboard] Redirecting back to:', returnUrl);
+                localStorage.removeItem('celesti_returnUrl');
+
+                // Add autoConnect=true parameter so daily_checkin knows calendar was just connected
+                const separator = returnUrl.includes('?') ? '&' : '?';
+                const redirectUrl = `${returnUrl}${separator}autoConnect=true`;
+                console.log('[Dashboard] Redirect URL with autoConnect:', redirectUrl);
+
+                window.location.replace(redirectUrl);
+                return;
+            }
+
+            // Clear auth intent (backend already validated everything)
+            localStorage.removeItem('celesti_authIntent');
+
+            // Check if user needs onboarding by fetching profile from backend
+            try {
+                const userResult = await CelestiAPI.getCurrentUser();
+                console.log('[Dashboard] User profile:', userResult);
+
+                if (userResult.ok && userResult.data) {
+                    const isNewUser = !userResult.data.profession || !userResult.data.short_term_goal;
+                    console.log('[Dashboard] isNewUser:', isNewUser, 'profession:', userResult.data.profession, 'goal:', userResult.data.short_term_goal);
+
+                    if (isNewUser) {
+                        // New user who just signed up with Google → send to onboarding.html to fill form
+                        console.log('[Dashboard] New user detected → onboarding.html (to fill form)');
+                        window.location.replace('../onboarding');
+                    } else {
+                        // Existing user logging in with Google → daily_checkin
+                        console.log('[Dashboard] Existing user → daily_checkin.html');
+                        if (userResult.data.profession) {
+                            localStorage.setItem('celesti_profession', userResult.data.profession);
+                        }
+                        localStorage.setItem('celesti_setupCompleted', 'true');
+                        window.location.replace('../daily_checkin');
+                    }
+                } else {
+                    // API failed, assume new user → signup.html
+                    console.warn('[Dashboard] Could not fetch profile, assuming new user → signup.html');
+                    window.location.replace('../signup');
+                }
+            } catch (err) {
+                console.error('[Dashboard] Error fetching profile:', err);
+                window.location.replace('../signup');
+            }
+        })();
+    </script>
+</head>
+<body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; background: #f8f8f7;">
+</body>
+</html>

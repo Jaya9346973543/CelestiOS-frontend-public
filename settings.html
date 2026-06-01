@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Settings</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <script src="api.js?v=refresh_6_final"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            /* Minimalist Light Theme (Manus reference) */
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+
+            /* Text Colors */
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+
+            /* UI Elements */
+            --border-color: #f3f4f6;
+            --accent-blue: #111827;
+            --danger-color: #ef4444;
+
+            /* Layout */
+            --sidebar-width: 240px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        /* Main App Container */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            background: transparent;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 16px;
+            gap: 12px;
+            z-index: 5;
+            transition: width 0.3s ease, padding 0.3s ease;
+            box-sizing: content-box;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+            align-items: center;
+            padding: 24px 0;
+        }
+
+        .sidebar.collapsed .brand-icon span,
+        .sidebar.collapsed .nav-icon span {
+            display: none;
+        }
+
+        .sidebar-header {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        .sidebar.collapsed .sidebar-header {
+            justify-content: center;
+            padding: 0;
+        }
+
+        .sidebar.collapsed .brand-icon {
+            display: flex;
+            padding: 0;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .sidebar.collapsed .brand-icon:hover {
+            background: var(--border-color);
+        }
+
+        /* Morph logic: Show logo by default, show toggle on hover when collapsed */
+        .brand-icon .brand-logo-svg {
+            display: block;
+        }
+
+        .brand-icon .brand-toggle-morph {
+            display: none;
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        .sidebar.collapsed .brand-icon:hover .brand-logo-svg {
+            display: none;
+        }
+
+        .sidebar.collapsed .brand-icon:hover .brand-toggle-morph {
+            display: block;
+        }
+
+        .sidebar.collapsed .sidebar-toggle-btn {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-icon {
+            padding: 0;
+            justify-content: center;
+            width: 48px;
+            margin: 0 auto;
+        }
+
+        .sidebar-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            padding: 6px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: var(--border-color);
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .brand-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            width: 100%;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 16px;
+            gap: 16px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .nav-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-icon.active {
+            background-color: var(--border-color);
+            color: var(--accent-blue);
+        }
+
+        .nav-icon:hover:not(.active) {
+            background-color: rgba(243, 244, 246, 0.5);
+            color: var(--text-primary);
+        }
+
+        .spacer {
+            flex: 1;
+        }
+
+        /* User Profile & Popup Menu */
+        .user-profile-section {
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+        }
+
+        .user-profile-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            gap: 12px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.2s;
+            border: none;
+            background: transparent;
+            text-align: left;
+        }
+
+        .user-profile-btn:hover {
+            background-color: var(--border-color);
+        }
+
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-info .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-info .plan {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .sidebar.collapsed .user-info {
+            display: none;
+        }
+
+        .sidebar.collapsed .user-profile-btn {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        /* Popup Menu */
+        .profile-popup {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            width: 240px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .profile-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .sidebar.collapsed .profile-popup {
+            left: calc(100% + 10px);
+            bottom: 0;
+        }
+
+        .popup-header {
+            padding: 8px 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .popup-item:hover {
+            background-color: rgba(243, 244, 246, 0.8);
+        }
+
+        .popup-item svg {
+            color: var(--text-secondary);
+        }
+
+        .popup-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 8px 0;
+        }
+
+        .sidebar.collapsed .user-info {
+            display: none;
+        }
+
+        .sidebar.collapsed .user-profile-btn {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        /* Popup Menu */
+        .profile-popup {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            width: 240px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .profile-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .sidebar.collapsed .profile-popup {
+            left: calc(100% + 10px);
+            bottom: 0;
+        }
+
+        .popup-header {
+            padding: 8px 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .popup-item:hover {
+            background-color: rgba(243, 244, 246, 0.8);
+        }
+
+        .popup-item svg {
+            color: var(--text-secondary);
+        }
+
+        .popup-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 8px 0;
+        }
+
+        .workspace-split {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            position: relative;
+            background: transparent;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 100%;
+        }
+
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 40px;
+            overflow-y: auto;
+            background: transparent;
+            position: relative;
+            height: 100%;
+        }
+
+        .workspace-header {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+            pointer-events: none;
+        }
+
+        .what-is-link {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            pointer-events: auto;
+            padding-right: 72px;
+        }
+
+        .what-is-link:hover {
+            color: var(--text-primary);
+        }
+
+        .settings-container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .settings-header {
+            margin-bottom: 40px;
+        }
+
+        .settings-header h1 {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .settings-header p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Settings Sections */
+        .settings-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title svg {
+            color: var(--text-secondary);
+        }
+
+        /* Integration Card */
+        .integration-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+
+        .integration-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .integration-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .integration-details h3 {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .integration-details p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .integration-details span.connected {
+            color: #10b981;
+            /* Green */
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Buttons */
+        .btn-disconnect {
+            background-color: #ffffff;
+            color: var(--danger-color);
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-disconnect:hover {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
+
+        .btn-connect {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-connect:hover:not(:disabled) {
+            background-color: #374151;
+        }
+
+        .btn-connect:disabled {
+            background-color: var(--accent-blue);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Account Info row */
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .account-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .account-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .account-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .delete-modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-overlay.active .delete-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .delete-modal h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .delete-modal p {
+            margin: 0 0 24px 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            background: #f9fafb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #9ca3af;
+            background: #ffffff;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel {
+            padding: 10px 16px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f3f4f6;
+        }
+
+        .btn-confirm-delete {
+            padding: 10px 20px;
+            background: var(--danger-color);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm-delete:hover {
+            background: #dc2626;
+        }
+
+        /* New styles for settings page */
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .profile-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .settings-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .settings-btn:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-item:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-info .label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .item-info .desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-blue);
+        }
+
+        input:focus+.slider {
+            box-shadow: 0 0 1px var(--accent-blue);
+        }
+
+        input:checked+.slider:before {
+            -webkit-transform: translateX(18px);
+            -ms-transform: translateX(18px);
+            transform: translateX(18px);
+        }
+
+        /* Rounded sliders */
+        .slider.round {
+            border-radius: 22px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        .status-badge {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+
+        /* Settings Select */
+        .settings-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            appearance: auto;
+            min-width: 160px;
+            transition: border-color 0.2s;
+        }
+
+        .settings-select:focus {
+            border-color: #9ca3af;
+        }
+
+        /* Advanced Time Picker */
+        .time-picker-advanced {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-segment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .time-btn-sm {
+            width: 32px;
+            height: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .time-btn-sm:hover {
+            background: var(--bg-body);
+            border-color: #9ca3af;
+        }
+
+        .time-btn-sm:active {
+            transform: scale(0.95);
+        }
+
+        .time-value {
+            min-width: 36px;
+            padding: 6px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-separator {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 0 4px;
+        }
+
+        .period-toggle {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            min-width: 52px;
+        }
+
+        .period-toggle:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        .period-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Edit Profile Modal */
+        .edit-modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-overlay.active .edit-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .edit-modal h2 {
+            margin: 0 0 20px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #f9fafb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #9ca3af;
+            background: #ffffff;
+        }
+
+        .form-group input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-save {
+            padding: 10px 20px;
+            background: var(--accent-blue);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-save:hover {
+            background: #374151;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon" style="cursor: pointer;"
+                    onclick="if(document.querySelector('.sidebar').classList.contains('collapsed')) toggleSidebar(event)">
+                    <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 4 4 20 20 20" />
+                        <line x1="12" y1="20" x2="18" y2="10" />
+                        <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+                    </svg>
+                    <!-- Toggle icon shown on hover when collapsed -->
+                    <svg class="brand-toggle-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                    <span>celesti</span>
+                </div>
+                <button class="sidebar-toggle-btn" onclick="toggleSidebar(event)" title="Toggle Sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="nav-links">
+                <a href="daily_checkin" class="nav-icon" title="Daily Check-in">
+                    <!-- Chat/Checkin icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Daily Check-in</span>
+                </a>
+                <a href="insights" class="nav-icon" title="Insights">
+                    <!-- Grid/Dashboard icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Insights</span>
+                </a>
+            </div>
+
+            <div class="spacer"></div>
+
+            <a href="feedback" class="nav-icon" title="Feedback" style="margin-bottom: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                    </path>
+                </svg>
+                <span>Feedback</span>
+            </a>
+
+            <div class="user-profile-section">
+                <!-- Trigger Button -->
+                <button class="user-profile-btn" onclick="toggleProfileMenu(event)">
+                    <div class="user-avatar-sm" id="userAvatarSidebar">JM</div>
+                    <div class="user-info">
+                        <span class="name" id="userNameProfile"></span>
+                        <span class="plan">Plus</span>
+                    </div>
+                </button>
+
+                <!-- Popup Menu -->
+                <div class="profile-popup" id="profilePopup">
+                    <div class="popup-header">
+                        <div class="user-avatar-sm" id="userAvatarPopup">JM</div>
+                        <div style="display:flex; flex-direction: column;">
+                            <span style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);"
+                                id="userNamePopup"></span>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">@username</span>
+                        </div>
+                    </div>
+
+                    <!-- Immediate name update to prevent flash -->
+                    <script>
+                        (function() {
+                            const savedName = localStorage.getItem('celesti_userName') || 'Guest User';
+                            const initials = savedName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+
+                            document.getElementById('userNameProfile').textContent = savedName;
+                            document.getElementById('userNamePopup').textContent = savedName;
+                            document.getElementById('userAvatarSidebar').textContent = initials;
+                            document.getElementById('userAvatarPopup').textContent = initials;
+                        })();
+                    </script>
+
+                    <a href="integrations" class="popup-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Connected Apps
+                    </a>
+
+                    <a href="settings" class="popup-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                        Settings
+                    </a>
+
+                    <div class="popup-divider"></div>
+
+                    <a href="help_center" class="popup-item"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            Help
+                        </div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--text-secondary); opacity: 0.5;">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+
+                    <div class="popup-divider"></div>
+
+                    <a href="signin" class="popup-item" style="color: var(--danger-color);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Log out
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="workspace-split">
+            <div class="chat-panel" style="flex: 1; border-right: none;">
+                <div class="workspace">
+                    <!-- Top Navigation -->
+                    <div style="position: absolute; top: 24px; right: 40px; display: flex; gap: 24px; align-items: center; z-index: 15;">
+                        <a href="vision"
+                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;"
+                            onmouseover="this.style.color='var(--text-primary)'"
+                            onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+                        <a href="demo"
+                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;"
+                            onmouseover="this.style.color='var(--text-primary)'"
+                            onmouseout="this.style.color='var(--text-secondary)'">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                            Watch Demo
+                        </a>
+                    </div>
+                    <div class="settings-container">
+
+                        <div class="settings-header">
+                            <h1>Settings</h1>
+                            <p>Manage your account, preferences, and workspace configuration.</p>
+                        </div>
+
+                        <!-- Account Section -->
+                        <div class="settings-section">
+                            <h2 class="section-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Account
+                            </h2>
+
+                            <div class="profile-row">
+                                <div class="profile-avatar">JM</div>
+                                <div class="profile-info">
+                                    <h3 id="profileName">Loading...</h3>
+                                    <p id="profileEmail">Loading...</p>
+                                </div>
+                                <button class="settings-btn" onclick="openEditProfile()">Edit Profile</button>
+                            </div>
+
+                            <div class="settings-item" id="email-notifications">
+                                <div class="item-info">
+                                    <span class="label">Email Insights</span>
+                                    <span class="desc">Receive daily productivity Insights</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="emailInsightsToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Section -->
+                        <div class="settings-section" id="preferences-section">
+                            <h2 class="section-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                Preferences
+                            </h2>
+
+                            <div class="settings-item">
+                                <div class="item-info">
+                                    <span class="label">Daily Check-in Time</span>
+                                    <span class="desc">When should we prompt your daily check-in?</span>
+                                </div>
+                                <div class="time-picker-advanced">
+                                    <div class="time-segment">
+                                        <button type="button" class="time-btn-sm" onclick="incrementHour()">+</button>
+                                        <span id="hourDisplay" class="time-value">9</span>
+                                        <button type="button" class="time-btn-sm" onclick="decrementHour()">−</button>
+                                    </div>
+                                    <span class="time-separator">:</span>
+                                    <div class="time-segment">
+                                        <button type="button" class="time-btn-sm" onclick="incrementMinute()">+</button>
+                                        <span id="minuteDisplay" class="time-value">00</span>
+                                        <button type="button" class="time-btn-sm" onclick="decrementMinute()">−</button>
+                                    </div>
+                                    <button type="button" class="period-toggle" id="periodToggle" onclick="togglePeriod()">AM</button>
+                                    <input type="hidden" id="checkinTimeSelect" value="09:00">
+                                </div>
+                            </div>
+
+                            <div class="settings-item">
+                                <div class="item-info">
+                                    <span class="label">Timezone</span>
+                                    <span class="desc">Used for scheduling and insight timing</span>
+                                </div>
+                                <select class="settings-select" id="timezoneSelect" onchange="checkPreferencesChanged()">
+                                    <option value="America/New_York">Eastern (ET)</option>
+                                    <option value="America/Chicago">Central (CT)</option>
+                                    <option value="America/Denver">Mountain (MT)</option>
+                                    <option value="America/Los_Angeles">Pacific (PT)</option>
+                                    <option value="America/Anchorage">Alaska (AKT)</option>
+                                    <option value="Pacific/Honolulu">Hawaii (HST)</option>
+                                    <option value="Europe/London">London (GMT)</option>
+                                    <option value="Europe/Berlin">Berlin (CET)</option>
+                                    <option value="Asia/Kolkata">India (IST)</option>
+                                    <option value="Asia/Tokyo">Tokyo (JST)</option>
+                                    <option value="Australia/Sydney">Sydney (AEST)</option>
+                                </select>
+                            </div>
+                            <div class="settings-item" style="border-bottom: none; padding-top: 24px; border-top: 1px solid var(--border-color);">
+                                <button class="btn-connect" style="width: 100%;" id="prefSaveBtn" onclick="savePreferences()">Save Preferences</button>
+                            </div>
+                        </div>
+
+
+                        <!-- Privacy Section -->
+                        <div class="settings-section">
+                            <h2 class="section-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                Privacy & Security
+                            </h2>
+
+                            <div class="settings-item">
+                                <div class="item-info">
+                                    <span class="label">End-to-End Encryption</span>
+                                    <span class="desc">Mathematically private data synchronization</span>
+                                </div>
+                                <div class="status-badge">Active</div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            style="margin-top: 32px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                            <button class="btn-disconnect"
+                                style="width: 100%; background: #fef2f2; color: var(--danger-color); border: 1px solid #fecaca;"
+                                onclick="handleDeleteAccount()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="edit-modal">
+            <h2>Edit Profile</h2>
+            
+            <div class="form-group">
+                <label>Display Name</label>
+                <input type="text" id="editName" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="editAge" placeholder="28">
+            </div>
+
+            <div class="form-group">
+                <label>Profession</label>
+                <input type="text" id="editProfession" placeholder="e.g. Engineer">
+            </div>
+
+            <div class="form-group">
+                <label>Short Term Goal</label>
+                <input type="text" id="editGoal" placeholder="e.g. Learn Rust">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeEditProfile()">Cancel</button>
+                <button class="btn-save" id="profileSaveBtn" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="delete-modal">
+            <h2>Delete Account</h2>
+            <p>Are you sure you want to delete your account? This action cannot be undone and you will lose all of your
+                data.</p>
+
+            <input type="text" id="deleteReason" class="modal-input"
+                placeholder="Please tell us why you are leaving (optional)">
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-confirm-delete" onclick="confirmDeletion()">Delete Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Modal (Custom Alert) -->
+    <div class="modal-overlay" id="statusModal">
+        <div class="edit-modal" style="max-width: 360px; text-align: center;">
+            <div id="statusIcon" style="font-size: 3rem; margin-bottom: 16px;"></div>
+            <h2 id="statusTitle" style="margin-bottom: 8px;">Status</h2>
+            <p id="statusMessage" style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.5;"></p>
+            <button class="btn-save" style="width: 100%;" onclick="closeStatusModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar(e) {
+            if (e) e.preventDefault();
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar) {
+                sidebar.classList.toggle('collapsed');
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed ? 'true' : 'false');
+            }
+        }
+
+        function toggleProfileMenu(e) {
+            if (e) e.stopPropagation();
+            const popup = document.getElementById('profilePopup');
+            if (popup) {
+                popup.classList.toggle('active');
+            }
+        }
+
+        // Advanced Time Picker Functions
+        function parseTime24(time24) {
+            const [hours24, minutes] = time24.split(':').map(Number);
+            const period = hours24 >= 12 ? 'PM' : 'AM';
+            const hours12 = hours24 === 0 ? 12 : hours24 > 12 ? hours24 - 12 : hours24;
+            return { hours12, minutes, period, hours24 };
+        }
+
+        function updateTimeDisplay() {
+            const hourDisplay = document.getElementById('hourDisplay');
+            const minuteDisplay = document.getElementById('minuteDisplay');
+            const periodToggle = document.getElementById('periodToggle');
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+
+            const { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            hourDisplay.textContent = hours12.toString();
+            minuteDisplay.textContent = minutes.toString().padStart(2, '0');
+            periodToggle.textContent = period;
+
+            checkPreferencesChanged();
+        }
+
+        function saveTime24(hours12, minutes, period) {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let hours24 = hours12;
+            if (period === 'PM' && hours12 !== 12) hours24 += 12;
+            if (period === 'AM' && hours12 === 12) hours24 = 0;
+            hiddenInput.value = `${hours24.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+        }
+
+        function incrementHour() {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            hours12 += 1;
+            if (hours12 > 12) hours12 = 1;
+
+            saveTime24(hours12, minutes, period);
+            updateTimeDisplay();
+        }
+
+        function decrementHour() {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            hours12 -= 1;
+            if (hours12 < 1) hours12 = 12;
+
+            saveTime24(hours12, minutes, period);
+            updateTimeDisplay();
+        }
+
+        function incrementMinute() {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            minutes += 15;
+            if (minutes >= 60) {
+                minutes = 0;
+                hours12 += 1;
+                if (hours12 > 12) {
+                    hours12 = 1;
+                    period = period === 'AM' ? 'PM' : 'AM';
+                }
+            }
+
+            saveTime24(hours12, minutes, period);
+            updateTimeDisplay();
+        }
+
+        function decrementMinute() {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            minutes -= 15;
+            if (minutes < 0) {
+                minutes = 45;
+                hours12 -= 1;
+                if (hours12 < 1) {
+                    hours12 = 12;
+                    period = period === 'AM' ? 'PM' : 'AM';
+                }
+            }
+
+            saveTime24(hours12, minutes, period);
+            updateTimeDisplay();
+        }
+
+        function togglePeriod() {
+            const hiddenInput = document.getElementById('checkinTimeSelect');
+            let { hours12, minutes, period } = parseTime24(hiddenInput.value);
+
+            period = period === 'AM' ? 'PM' : 'AM';
+
+            saveTime24(hours12, minutes, period);
+            updateTimeDisplay();
+        }
+
+
+        // Track initial preference values for change detection
+        let initialCheckinTime = '';
+        let initialTimezone = '';
+
+        // Check if preferences have changed and enable/disable save button
+        function checkPreferencesChanged() {
+            const currentCheckinTime = document.getElementById('checkinTimeSelect').value;
+            const currentTimezone = document.getElementById('timezoneSelect').value;
+
+            const hasChanges =
+                currentCheckinTime !== initialCheckinTime ||
+                currentTimezone !== initialTimezone;
+
+            const btn = document.getElementById('prefSaveBtn');
+            btn.disabled = !hasChanges;
+
+            // Visual feedback: change button opacity when disabled
+            btn.style.opacity = hasChanges ? '1' : '0.5';
+            btn.style.cursor = hasChanges ? 'pointer' : 'not-allowed';
+        }
+
+        // Initialize preference tracking
+        function initializePreferenceTracking() {
+            initialCheckinTime = document.getElementById('checkinTimeSelect').value;
+            initialTimezone = document.getElementById('timezoneSelect').value;
+
+            // Disable button initially (no changes yet)
+            const btn = document.getElementById('prefSaveBtn');
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+        }
+
+        // Save Preferences to Backend
+        async function savePreferences() {
+            const btn = document.getElementById('prefSaveBtn');
+            const insightTime = document.getElementById('checkinTimeSelect').value;
+            const timezone = document.getElementById('timezoneSelect').value;
+
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            // Check if user is authenticated
+            if (!CelestiAPI.isAuthenticated() || !CelestiAPI.getUserId()) {
+                console.warn('[Settings] User not authenticated, saving to localStorage only');
+                localStorage.setItem('celesti_checkinTime', insightTime);
+                localStorage.setItem('celesti_timezone', timezone);
+
+                // Reset tracking after save
+                initializePreferenceTracking();
+
+                showStatusModal('Saved Locally', 'Preferences saved to your browser. Sign in to sync across devices.');
+                btn.disabled = false;
+                btn.textContent = originalText;
+                return;
+            }
+
+            try {
+                const profileData = {
+                    insight_time: insightTime,
+                    timezone: timezone
+                };
+
+                console.log('[Settings] Saving preferences:', profileData);
+                const result = await CelestiAPI.updateProfile(profileData);
+                console.log('[Settings] Save result:', result);
+
+                if (result.ok) {
+                    // Sync localStorage
+                    localStorage.setItem('celesti_checkinTime', insightTime);
+                    localStorage.setItem('celesti_timezone', timezone);
+
+                    // Reset tracking after successful save
+                    initializePreferenceTracking();
+
+                    showStatusModal('Success', 'Preferences updated successfully!');
+                } else {
+                    // Fallback to localStorage if backend fails
+                    localStorage.setItem('celesti_checkinTime', insightTime);
+                    localStorage.setItem('celesti_timezone', timezone);
+
+                    // Reset tracking even on fallback save
+                    initializePreferenceTracking();
+
+                    const errorMsg = result.error?.message || result.error || 'Could not connect to server';
+                    console.error('[Settings] Backend save failed:', errorMsg);
+                    showStatusModal('Saved Locally', `Saved to browser. Server sync failed: ${errorMsg}`);
+                }
+            } catch (err) {
+                // Fallback to localStorage on error
+                localStorage.setItem('celesti_checkinTime', insightTime);
+                localStorage.setItem('celesti_timezone', timezone);
+
+                // Reset tracking after save
+                initializePreferenceTracking();
+
+                console.error('[Settings] Save error:', err);
+                showStatusModal('Saved Locally', 'Saved to browser. Could not connect to server.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        // Edit Profile
+        function openEditProfile() {
+            const userName = localStorage.getItem('celesti_userName') || '';
+            const userAge = localStorage.getItem('celesti_age') || '';
+            const userProfession = localStorage.getItem('celesti_profession') || '';
+            const userGoal = localStorage.getItem('celesti_goal') || '';
+            const checkinTime = localStorage.getItem('celesti_checkinTime') || '09:00';
+
+            document.getElementById('editName').value = userName;
+            document.getElementById('editAge').value = userAge;
+            document.getElementById('editProfession').value = userProfession;
+            document.getElementById('editGoal').value = userGoal;
+
+            document.getElementById('editProfileModal').classList.add('active');
+        }
+
+        function closeEditProfile() {
+            document.getElementById('editProfileModal').classList.remove('active');
+        }
+
+        function showStatusModal(title, msg, success = true) {
+            document.getElementById('statusTitle').innerText = title;
+            document.getElementById('statusMessage').innerText = msg;
+            document.getElementById('statusIcon').innerHTML = success ? '✅' : '❌';
+            document.getElementById('statusModal').classList.add('active');
+        }
+
+        function closeStatusModal() {
+            document.getElementById('statusModal').classList.remove('active');
+        }
+
+        async function saveProfile() {
+            const btn = document.getElementById('profileSaveBtn');
+            const originalText = btn.textContent;
+
+            const newName = document.getElementById('editName').value.trim();
+            const age = document.getElementById('editAge').value;
+            const profession = document.getElementById('editProfession').value.trim();
+            const goal = document.getElementById('editGoal').value.trim();
+            const timezone = localStorage.getItem('celesti_timezone') || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+            if (!newName) {
+                showStatusModal('Error', 'Name is required', false);
+                return;
+            }
+
+            // Show loading state
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            // Always update localStorage first
+            localStorage.setItem('celesti_userName', newName);
+            localStorage.setItem('celesti_age', age);
+            localStorage.setItem('celesti_profession', profession);
+            localStorage.setItem('celesti_goal', goal);
+
+            // Update all name references on page immediately
+            const profileInfo = document.querySelector('.profile-info h3');
+            if (profileInfo) profileInfo.textContent = newName;
+            const sidebarName = document.querySelector('#userNameProfile');
+            if (sidebarName) sidebarName.textContent = newName;
+            const popupName = document.querySelector('#userNamePopup');
+            if (popupName) popupName.textContent = newName;
+
+            // Update avatar initials
+            const initials = newName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            document.querySelectorAll('.profile-avatar, .user-avatar-sm').forEach(el => {
+                el.textContent = initials;
+            });
+
+            // Update email display
+            const emailEl = document.getElementById('profileEmail');
+            const currentEmail = localStorage.getItem('celesti_userEmail') || 'user@example.com';
+            if (emailEl) emailEl.textContent = `${currentEmail} · ${profession || 'Pro Plan'}`;
+
+            // Try to sync to backend if authenticated
+            if (!CelestiAPI.isAuthenticated() || !CelestiAPI.getUserId()) {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                closeEditProfile();
+                showStatusModal('Saved Locally', 'Profile saved to your browser. Sign in to sync across devices.');
+                return;
+            }
+
+            try {
+                const profileData = {
+                    name: newName,
+                    age: parseInt(age) || 0,
+                    profession: profession,
+                    short_term_goal: goal,
+                    timezone: timezone
+                };
+
+                console.log('[Settings] Updating profile:', profileData);
+                const result = await CelestiAPI.updateProfile(profileData);
+                console.log('[Settings] Profile update result:', result);
+
+                if (result.ok) {
+                    closeEditProfile();
+                    showStatusModal('Success', 'Profile saved successfully!');
+                } else {
+                    const errorMsg = result.error?.message || result.error || 'Server sync failed';
+                    console.error('[Settings] Backend save failed:', errorMsg);
+                    closeEditProfile();
+                    showStatusModal('Saved Locally', `Profile saved to browser. Server sync failed: ${errorMsg}`);
+                }
+            } catch (err) {
+                console.error('[Settings] Save error:', err);
+                closeEditProfile();
+                showStatusModal('Saved Locally', 'Profile saved to browser. Could not connect to server.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        // Delete Account
+        function handleDeleteAccount() {
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            document.getElementById('deleteReason').value = '';
+        }
+
+        function confirmDeletion() {
+            const reason = document.getElementById('deleteReason').value;
+            closeDeleteModal();
+            setTimeout(() => {
+                window.location.href = 'signin';
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Restore sidebar state
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                const sidebar = document.querySelector('.sidebar');
+                if (sidebar) sidebar.classList.add('collapsed');
+            }
+
+            // Load saved name for Account section (sidebar name already loaded inline)
+            const savedName = localStorage.getItem('celesti_userName') || 'User';
+            const profileInfo = document.querySelector('.profile-info h3');
+            if (profileInfo) profileInfo.textContent = savedName;
+
+            // Load saved check-in time
+            const savedTime = localStorage.getItem('celesti_checkinTime') || '09:00';
+            const timeSelect = document.getElementById('checkinTimeSelect');
+            if (timeSelect) {
+                timeSelect.value = savedTime;
+                updateTimeDisplay();
+            }
+
+            // Load saved timezone (auto-detect if not set)
+            const savedTz = localStorage.getItem('celesti_timezone');
+            const tzSelect = document.getElementById('timezoneSelect');
+            if (savedTz && tzSelect) {
+                tzSelect.value = savedTz;
+            } else if (tzSelect) {
+                const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                const options = Array.from(tzSelect.options).map(o => o.value);
+                if (options.includes(browserTz)) {
+                    tzSelect.value = browserTz;
+                }
+            }
+
+            // Initialize preference change tracking (disable save button until changes made)
+            initializePreferenceTracking();
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('celesti_theme') || 'light';
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.remove('active');
+                const preview = opt.querySelector('.theme-preview');
+                if (preview && preview.classList.contains(savedTheme)) {
+                    opt.classList.add('active');
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function (e) {
+                const popup = document.getElementById('profilePopup');
+                const btn = document.querySelector('.user-profile-btn');
+
+                if (popup && popup.classList.contains('active')) {
+                    if (!popup.contains(e.target) && !btn.contains(e.target)) {
+                        popup.classList.remove('active');
+                    }
+                }
+            });
+
+            // Sync Profile Info - Load from localStorage first, then update from backend
+            const profileName = localStorage.getItem('celesti_userName') || 'User';
+            const profileEmail = localStorage.getItem('celesti_userEmail') || 'user@example.com';
+            const profession = localStorage.getItem('celesti_profession') || 'Pro Plan';
+
+            const nameEl = document.getElementById('profileName');
+            const emailEl = document.getElementById('profileEmail');
+
+            // Immediately show localStorage values
+            if (nameEl) nameEl.textContent = profileName;
+            if (emailEl) emailEl.textContent = `${profileEmail} · ${profession}`;
+
+            // Sync User initials
+            const initials = profileName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.querySelectorAll('.profile-avatar, .user-avatar-sm').forEach(av => {
+                av.textContent = initials;
+            });
+
+            const sidebarName = document.getElementById('userNameProfile');
+            const popupName = document.getElementById('userNamePopup');
+            if (sidebarName) sidebarName.textContent = profileName;
+            if (popupName) popupName.textContent = profileName;
+
+            // Log for debugging
+            console.log('[CelestiDEBUG] Current User ID:', CelestiAPI.getUserId());
+            console.log('[CelestiDEBUG] Stored Email:', profileEmail);
+            console.log('[CelestiDEBUG] Stored Name:', profileName);
+            console.log('[CelestiDEBUG] Auth Token:', CelestiAPI.getToken() ? 'Present' : 'Missing');
+            console.log('[CelestiDEBUG] Is Authenticated:', CelestiAPI.isAuthenticated());
+
+            // Fetch latest from API to sync storage if needed
+            if (CelestiAPI.isAuthenticated()) {
+                CelestiAPI.getCurrentUser().then(res => {
+                    console.log('[CelestiDEBUG] getCurrentUser response:', res);
+                    if (res.ok && res.data) {
+                        const name = res.data.name || res.data.user_id || profileName;
+                        let email = res.data.email || localStorage.getItem('celesti_userEmail');
+                        const prof = res.data.profession || profession;
+
+                        // If email is still missing or is the placeholder, try to get it from Google
+                        if (!email || email === 'user@example.com') {
+                            console.log('[CelestiDEBUG] Email not found in backend, checking Google session...');
+                            // Try to extract from Google session if available
+                            const token = CelestiAPI.getToken();
+                            if (token) {
+                                // Email will be fetched when user reconnects Google Calendar
+                                email = localStorage.getItem('celesti_userEmail') || 'Click "Edit Profile" to add email';
+                            }
+                        }
+
+                        // Update display
+                        if (nameEl) nameEl.textContent = name;
+                        if (emailEl) {
+                            const displayEmail = email || 'Click "Edit Profile" to add email';
+                            emailEl.textContent = `${displayEmail} · ${prof}`;
+                        }
+
+                        // Update localStorage with fresh data
+                        if (res.data.email) localStorage.setItem('celesti_userEmail', res.data.email);
+                        if (res.data.name) localStorage.setItem('celesti_userName', res.data.name);
+                        if (res.data.profession) localStorage.setItem('celesti_profession', res.data.profession);
+
+                        // CRITICAL: Update insight_time and timezone from backend (fixes settings display bug)
+                        if (res.data.insight_time) {
+                            // Convert label format to time format if needed (scheduler format mismatch)
+                            const TIME_LABELS = {
+                                'morning': '07:00',
+                                'evening': '18:00',
+                                'night': '21:00'
+                            };
+                            const timeValue = TIME_LABELS[res.data.insight_time] || res.data.insight_time;
+
+                            localStorage.setItem('celesti_checkinTime', timeValue);
+                            const checkinSelect = document.getElementById('checkinTimeSelect');
+                            if (checkinSelect) {
+                                checkinSelect.value = timeValue;
+                                updateTimeDisplay();
+                                console.log('[Settings] Updated check-in time from backend:', res.data.insight_time, '→', timeValue);
+                            }
+                        }
+
+                        if (res.data.timezone) {
+                            localStorage.setItem('celesti_timezone', res.data.timezone);
+                            const tzSelect = document.getElementById('timezoneSelect');
+                            if (tzSelect) {
+                                tzSelect.value = res.data.timezone;
+                                console.log('[Settings] Updated timezone from backend:', res.data.timezone);
+                            }
+                        }
+
+                        // Reset preference tracking after loading from backend
+                        initializePreferenceTracking();
+
+                        // Update avatars and sidebar
+                        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                        document.querySelectorAll('.profile-avatar, .user-avatar-sm').forEach(av => {
+                            av.textContent = initials;
+                        });
+
+                        if (sidebarName) sidebarName.textContent = name;
+                        if (popupName) popupName.textContent = name;
+                    } else {
+                        console.warn('[CelestiDEBUG] Failed to fetch user profile:', res.error || res.status);
+                    }
+                }).catch(err => {
+                    console.error('[CelestiDEBUG] Error fetching user profile:', err);
+                });
+            } else {
+                console.warn('[CelestiDEBUG] User not authenticated');
+            }
+        });
+
+        // Handle unsubscribe/preferences query parameters
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const action = urlParams.get('action');
+            const email = urlParams.get('email');
+
+            if (action === 'unsubscribe' || action === 'preferences') {
+                // Wait a moment for the page to fully render
+                setTimeout(() => {
+                    let targetSection;
+
+                    if (action === 'unsubscribe') {
+                        // For unsubscribe: highlight Email Notifications
+                        targetSection = document.getElementById('email-notifications');
+                        const emailToggle = document.getElementById('emailInsightsToggle');
+
+                        if (targetSection) {
+                            // Scroll to the section
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                            // Add a quick subtle highlight effect
+                            targetSection.style.transition = 'box-shadow 0.3s ease';
+                            targetSection.style.boxShadow = '0 0 0 3px rgba(17, 24, 39, 0.15)';
+                            targetSection.style.borderRadius = '8px';
+
+                            // Turn off the email toggle
+                            if (emailToggle) {
+                                emailToggle.checked = false;
+                                emailToggle.dispatchEvent(new Event('change'));
+                            }
+
+                            // Remove highlight after 1.5 seconds
+                            setTimeout(() => {
+                                targetSection.style.boxShadow = '';
+                            }, 1500);
+                        }
+
+                    } else if (action === 'preferences') {
+                        // For preferences: highlight Preferences Section
+                        targetSection = document.getElementById('preferences-section');
+
+                        if (targetSection) {
+                            // Scroll to the section
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                            // Add a quick subtle highlight effect
+                            targetSection.style.transition = 'box-shadow 0.3s ease';
+                            targetSection.style.boxShadow = '0 0 0 3px rgba(17, 24, 39, 0.15)';
+                            targetSection.style.borderRadius = '8px';
+
+                            // Remove highlight after 1.5 seconds
+                            setTimeout(() => {
+                                targetSection.style.boxShadow = '';
+                            }, 1500);
+                        }
+                    }
+
+                    // Clean URL (remove query parameters)
+                    const cleanUrl = window.location.pathname;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }, 500);
+            }
+        });
+    </script>
+</body>
+
+</html>

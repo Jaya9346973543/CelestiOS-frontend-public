@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Privacy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto 100px;
+            padding: 0 32px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="javascript:history.back()" class="brand">
+            <svg style="width: 20px; height: 20px; margin-right: 4px; color: var(--text-secondary);" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>celesti</span>
+        </a>
+        <div class="nav-links" style="display: flex; gap: 24px; align-items: center;">
+            <a href="daily_checkin" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Daily Check-in</a>
+            <a href="vision" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>Your Data and Privacy</h1>
+
+        <p><span class="highlight">Your privacy and trust are fundamental to celesti.</span></p>
+
+        <p>We designed the system to collect only the information necessary to generate helpful insights for your day.
+        </p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">What Data We
+            Use</h2>
+
+        <p>celesti may use the following information to generate daily guidance:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li>calendar events (time and schedule information)</li>
+            <li>sleep or energy signals you provide</li>
+            <li>priorities you choose to share</li>
+            <li>health data from connected devices (Oura, Fitbit, Garmin, Apple Health)</li>
+        </ul>
+
+        <p>This data helps celesti understand your daily context.</p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">What We Do
+            With Your Data</h2>
+
+        <p><span class="highlight">Your data is used only to generate insights and recommendations for you.</span></p>
+
+        <p>celesti does not sell or share your personal data with third parties.</p>
+
+        <p>Your information is not used for advertising.</p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Security
+        </h2>
+
+        <p><span class="highlight">We take security seriously.</span></p>
+
+        <p>All user data is stored using modern encryption and secure infrastructure.</p>
+
+        <p>Access to systems is restricted and monitored to protect your information.</p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Google Calendar API Usage</h2>
+
+        <p><span class="highlight">celesti uses the Google Calendar API to provide personalized scheduling insights.</span></p>
+
+        <p>When you connect your Google Calendar, celesti accesses the following information:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li>Event titles, start times, and end times</li>
+            <li>Event duration and availability windows</li>
+            <li>Calendar metadata (read-only access)</li>
+        </ul>
+
+        <p>We use the Google Calendar API scope: <code style="background: var(--bg-card); padding: 2px 8px; border-radius: 4px; font-size: 0.95rem;">https://www.googleapis.com/auth/calendar.readonly</code></p>
+
+        <p><span class="highlight">celesti's use and transfer of information received from Google APIs adheres to <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" style="color: var(--text-primary);">Google API Services User Data Policy</a>, including the Limited Use requirements.</span></p>
+
+        <p>Calendar data is used solely to:</p>
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li>Generate daily schedule insights and recommendations</li>
+            <li>Identify available time blocks for focused work</li>
+            <li>Help you plan your day more effectively</li>
+        </ul>
+
+        <p><span class="highlight">You can disconnect your calendar at any time from your settings.</span></p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Health Data API Usage</h2>
+
+        <p><span class="highlight">celesti integrates with health and fitness devices to provide personalized energy and readiness insights.</span></p>
+
+        <p>Connecting your health devices is optional. When you connect a supported device, celesti accesses the following information:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li><strong>Sleep data:</strong> Total sleep time, sleep quality score, sleep stages (deep, REM, light)</li>
+            <li><strong>Readiness/Recovery:</strong> Daily readiness score, recovery metrics, body battery</li>
+            <li><strong>Heart rate data:</strong> Resting heart rate, heart rate variability (HRV)</li>
+            <li><strong>Activity data:</strong> Step count, active minutes, workout sessions</li>
+        </ul>
+
+        <p><span class="highlight">Supported health platforms:</span></p>
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li><strong>Oura Ring:</strong> Via Oura Cloud API (read-only access to daily sleep, readiness, activity, and heart rate data)</li>
+            <li><strong>Fitbit:</strong> Via Fitbit Web API (read-only access to sleep, activity, and heart rate data)</li>
+            <li><strong>Garmin:</strong> Via Garmin Connect API (read-only access to sleep, wellness, and activity data)</li>
+            <li><strong>Apple Health:</strong> Via HealthKit on iOS (read-only access to health and fitness data)</li>
+        </ul>
+
+        <p>Health data is used solely to:</p>
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li>Auto-fill your daily energy level based on sleep quality and readiness scores</li>
+            <li>Provide personalized recommendations for work intensity and task scheduling</li>
+            <li>Identify patterns between your health metrics and productivity</li>
+            <li>Suggest recovery or rest when your body shows signs of fatigue</li>
+        </ul>
+
+        <p><span class="highlight">celesti's use of health data adheres to each provider's API terms and data policies.</span> We request only the minimum data necessary to provide personalized insights.</p>
+
+        <p><strong>Important:</strong> Health data from connected devices is not verified or validated by celesti. Insights generated from this data are for informational purposes only and should not be used for medical diagnosis or treatment decisions.</p>
+
+        <p><span class="highlight">You can disconnect any health device at any time from your integrations settings.</span> When disconnected, all health data from that source is immediately deleted from our systems.</p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Data Retention</h2>
+
+        <p><span class="highlight">We retain your data only as long as necessary to provide our services.</span></p>
+
+        <p>Data retention policies:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li><strong>Calendar events:</strong> Stored temporarily and refreshed daily; historical data kept for up to 90 days for insights</li>
+            <li><strong>Health data:</strong> Daily aggregated metrics kept for up to 90 days for trend analysis; deleted immediately upon device disconnection</li>
+            <li><strong>Check-in data:</strong> Retained for the duration of your account to provide personalized recommendations</li>
+            <li><strong>Account information:</strong> Deleted within 30 days of account deletion</li>
+            <li><strong>OAuth tokens:</strong> Revoked immediately upon disconnection</li>
+        </ul>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Control</h2>
+
+        <p><span class="highlight">You remain in control of your data.</span></p>
+
+        <p>You can:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li>Disconnect calendar and health device integrations at any time</li>
+            <li>Delete your account and all associated data</li>
+            <li>Export your data in standard formats</li>
+            <li>Revoke access to Google Calendar from your Google Account settings</li>
+            <li>Revoke access to health devices from their respective platforms (Oura, Fitbit, Garmin, Apple Health)</li>
+        </ul>
+
+        <p>at any time.</p>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 48px 0;">
+
+        <h2 style="font-family: 'Lora', serif; font-size: 2rem; letter-spacing: -1px; margin-bottom: 20px;">Transparency & Contact
+        </h2>
+
+        <p><span class="highlight">celesti is designed to be transparent about how it uses your information.</span>
+        </p>
+
+        <p>If you have questions about privacy, data usage, or API access (Google, Oura, Fitbit, Garmin, Apple Health), please contact us:</p>
+
+        <ul style="color: var(--text-secondary); font-size: 1.15rem; line-height: 2; padding-left: 24px;">
+            <li><strong>Email:</strong> <a href="mailto:support@celesti.life" style="color: var(--text-primary); font-weight: 500;">support@celesti.life</a></li>
+            <li><strong>Feedback form:</strong> <a href="feedback" style="color: var(--text-primary); font-weight: 500;">Submit feedback</a></li>
+        </ul>
+
+        <p>We're committed to protecting your privacy and will respond to inquiries within 48 hours.</p>
+
+        <div
+            style="margin-top: 60px; padding: 24px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;">
+            <p style="margin: 0; font-size: 1rem; color: var(--text-primary); font-weight: 500;">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align: text-bottom; margin-right: 8px;">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Your data is protected. Your trust is earned.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

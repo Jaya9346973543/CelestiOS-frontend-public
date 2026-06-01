@@ -1,0 +1,5 @@
+Contact: mailto:jayalakshmi.medathati@gmail.com
+Expires: 2027-05-03T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://celesti.life/.well-known/security.txt
+Policy: https://celesti.life/privacy

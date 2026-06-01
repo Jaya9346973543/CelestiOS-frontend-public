@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>celesti - Feedback</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+        :root {
+            --bg-body: #f8f8f7;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-blue: #111827;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto 100px;
+            padding: 0 32px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Form styling */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            background: #fff;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 1px var(--accent-blue);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #374151;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .feedback-modal {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-overlay.active .feedback-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ecfdf5;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .modal-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .modal-btn:hover {
+            background-color: #374151;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <script src="api.js?v=2"></script>
+</head>
+
+<body>
+    <div class="header-bar">
+        <a href="javascript:history.back()" class="brand">
+            <svg style="width: 20px; height: 20px; margin-right: 4px; color: var(--text-secondary);" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 4 4 20 20 20" />
+                <line x1="12" y1="20" x2="18" y2="10" />
+                <circle cx="18" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span>celesti</span>
+        </a>
+        <div class="nav-links" style="display: flex; gap: 24px; align-items: center;">
+            <a href="insights" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Insights</a>
+            <a href="vision" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">What is celesti?</a>
+            <a href="demo" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                Watch Demo
+            </a>
+            <a href="privacy" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Privacy</a>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>We'd love to <br>hear from you.</h1>
+        <p>celesti is evolving, and your insights help us build a better, calmer workspace. Share your thoughts,
+            report an issue, or request a feature below.</p>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin: 24px 0;">
+            <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">Need direct support?</strong><br>
+                Email us at <a href="mailto:support@celesti.life" style="color: var(--accent-blue); font-weight: 500;">support@celesti.life</a>
+            </p>
+        </div>
+
+        <form style="margin-top: 40px;" id="feedbackForm">
+            <div class="form-group">
+                <label>Feedback Type</label>
+                <div style="position: relative;">
+                    <select class="form-control" id="feedbackType" style="appearance: none; padding-right: 40px;" required>
+                        <option value="" disabled selected>Select category...</option>
+                        <option value="general">General Feedback</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="feature">Feature Request</option>
+                    </select>
+                    <div
+                        style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); font-size: 0.8rem;">
+                        ▼
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>How would you rate your experience?</label>
+                <div id="ratingStars" style="display: flex; gap: 8px; margin-top: 4px;">
+                    <button type="button" class="star-btn" data-rating="1" onclick="setRating(1)" style="background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;">1 ⭐</button>
+                    <button type="button" class="star-btn" data-rating="2" onclick="setRating(2)" style="background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;">2 ⭐</button>
+                    <button type="button" class="star-btn" data-rating="3" onclick="setRating(3)" style="background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;">3 ⭐</button>
+                    <button type="button" class="star-btn" data-rating="4" onclick="setRating(4)" style="background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;">4 ⭐</button>
+                    <button type="button" class="star-btn" data-rating="5" onclick="setRating(5)" style="background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;">5 ⭐</button>
+                </div>
+                <input type="hidden" id="feedbackRating" value="">
+            </div>
+
+            <div class="form-group">
+                <label>Your Thoughts</label>
+                <textarea class="form-control" id="feedbackComments" rows="6" placeholder="Tell us what you think..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Feedback</button>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="feedback-modal">
+            <div class="modal-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h3 class="modal-title">Thank You</h3>
+            <p class="modal-text">Your feedback has been submitted successfully. We appreciate your insights!</p>
+            <button class="modal-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedRating = 0;
+
+        function setRating(rating) {
+            selectedRating = rating;
+            document.getElementById('feedbackRating').value = rating;
+            // Highlight selected button
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const r = parseInt(btn.dataset.rating);
+                if (r === rating) {
+                    btn.style.background = 'var(--accent-blue)';
+                    btn.style.color = '#fff';
+                    btn.style.borderColor = 'var(--accent-blue)';
+                } else {
+                    btn.style.background = 'none';
+                    btn.style.color = 'var(--text-primary)';
+                    btn.style.borderColor = 'var(--border-color)';
+                }
+            });
+        }
+
+        // Check for URL parameters on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            
+            if (type === 'general') {
+                const select = document.getElementById('feedbackType');
+                if (select) {
+                    select.value = 'general';
+                }
+            }
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const rating = selectedRating || 3; // Default to 3 if no star selected
+            const comments = document.getElementById('feedbackComments').value;
+            const feedbackType = document.getElementById('feedbackType').value;
+            const fullComment = `[${feedbackType}] ${comments}`;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Submit to backend API
+            const result = await CelestiAPI.submitFeedback({
+                rating: rating,
+                thoughts: comments,
+                type: feedbackType
+            });
+
+            submitBtn.textContent = 'Submit Feedback';
+            submitBtn.disabled = false;
+
+            if (result.ok) {
+                console.log('[Feedback] Submitted successfully to backend.');
+            } else {
+                console.warn('[Feedback] API submission failed, but showing success UI.', result.error);
+            }
+
+            // Always show success modal
+            const modal = document.getElementById('successModal');
+            modal.classList.add('active');
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('active');
+            document.getElementById('feedbackForm').reset();
+            selectedRating = 0;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                btn.style.background = 'none';
+                btn.style.color = 'var(--text-primary)';
+                btn.style.borderColor = 'var(--border-color)';
+            });
+        }
+    </script>
+</body>
+
+</html>

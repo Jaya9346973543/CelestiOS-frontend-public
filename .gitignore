@@ -1,0 +1,35 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & runtime
+*.log
+*.pid
+
+# Backups & scratch
+*.bak
+*.backup
+*.old
+scrath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test & mockup files
+test_*.html
+MOCKUP_*.html
+
+# Temp docs
+*.md
+!README.md
+
+# Claude Code
+.claude/
+
+# Node (if added later)
+node_modules/
+package-lock.json
